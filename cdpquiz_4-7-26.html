@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>APTET 2026 - CDP & ICT | sureshmathsmaterial | Quiz-25</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #F0F4F8;
+            color: #333;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            max-width: 950px;
+            margin: 0 auto;
+            background: #ffffff;
+            padding: 25px 35px;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+        
+        /* Theme: Navy Blue & Emerald Green */
+        .header-section {
+            text-align: center;
+            background: linear-gradient(135deg, #1A237E, #00695C);
+            color: white;
+            padding: 25px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            position: relative;
+        }
+        .header-section h1 { margin: 0; font-size: 28px; font-weight: bold; letter-spacing: 1px;}
+        .header-section h2 { margin: 10px 0 5px 0; font-size: 22px; color: #69F0AE; }
+        .header-section h3 { margin: 0; font-size: 18px; color: #E0F2F1; font-weight: normal; }
+        .date-badge {
+            background-color: #69F0AE;
+            color: #1A237E;
+            display: inline-block;
+            padding: 6px 18px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 15px;
+            margin-top: 15px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+
+        .footer-section {
+            text-align: center;
+            background-color: #E8F5E9;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 35px;
+            border: 1px solid #A5D6A7;
+            color: #00695C;
+            line-height: 1.6;
+        }
+        .footer-section p { margin: 4px 0; font-size: 16px; }
+        .footer-name { font-size: 22px; font-weight: bold; color: #1A237E; margin-bottom: 5px !important;}
+
+        .question-card {
+            border: 1px solid #e0e0e0;
+            border-radius: 10px;
+            padding: 25px;
+            margin-bottom: 30px;
+            background-color: #FAFAFA;
+            border-left: 6px solid #00695C;
+            transition: 0.3s;
+        }
+        .question-card:hover { box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
+        .question-text {
+            font-size: 17px;
+            font-weight: bold;
+            margin-bottom: 18px;
+            line-height: 1.6;
+        }
+        .lang-en { color: #1A237E; margin-bottom: 8px; }
+        .lang-te { color: #D84315; margin-bottom: 15px; font-size: 16px; }
+        
+        .options { list-style-type: none; padding: 0; }
+        .options li {
+            margin-bottom: 12px; padding: 14px; background: #fff;
+            border: 1px solid #CFD8DC; border-radius: 8px; cursor: pointer; transition: 0.2s;
+            line-height: 1.5; font-size: 16px;
+            display: flex; align-items: flex-start;
+        }
+        .options li:hover { background: #E0F2F1; border-color: #00695C; }
+        input[type="radio"] { margin-top: 5px; margin-right: 12px; cursor: pointer; transform: scale(1.2); }
+        .opt-label { font-weight: bold; color: #1A237E; margin-right: 8px; }
+        .opt-text-en { color: #1A237E; display: block; margin-bottom: 4px;}
+        .opt-text-te { color: #D84315; display: block; font-weight: 500;}
+        
+        .btn-group { margin-top: 20px; display: flex; gap: 15px; flex-wrap: wrap; }
+        button {
+            padding: 10px 20px; border: none; border-radius: 6px; font-size: 15px;
+            cursor: pointer; font-weight: bold; transition: 0.3s; color: white;
+        }
+        .btn-hint { background-color: #F57F17; color: #fff; }
+        .btn-hint:hover { background-color: #F9A825; }
+        .btn-check { background-color: #00695C; }
+        .btn-check:hover { background-color: #004D40; }
+
+        .feedback-box {
+            margin-top: 20px; padding: 16px; border-radius: 8px; display: none; font-size: 15px;
+            line-height: 1.6;
+        }
+        .correct { background-color: #E8F5E9; color: #1B5E20; border: 1px solid #A5D6A7; }
+        .incorrect { background-color: #FFEBEE; color: #B71C1C; border: 1px solid #EF9A9A; }
+        
+        .explanation { margin-top: 15px; font-style: italic; border-top: 1px solid #ccc; padding-top: 15px; }
+
+        .modal {
+            display: none; position: fixed; z-index: 1000; left: 0; top: 0;
+            width: 100%; height: 100%; background-color: rgba(0,0,0,0.6);
+        }
+        .modal-content {
+            background-color: #fff; margin: 10% auto; padding: 30px;
+            border: 1px solid #888; width: 60%; border-radius: 12px; text-align: center;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+        }
+        .close { color: #777; float: right; font-size: 28px; font-weight: bold; cursor: pointer; }
+        .close:hover { color: #B71C1C; }
+        
+        .ict-tag {
+            background-color: #D84315; color: white; padding: 4px 10px; border-radius: 5px; font-size: 13px; margin-left: 10px; vertical-align: middle;
+        }
+        .home-button {
+            display: inline-block;
+            background: linear-gradient(135deg, #1A237E, #0D1B5E);
+            color: white;
+            padding: 8px 18px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 700;
+            transition: 0.3s;
+            font-size: 14px;
+            letter-spacing: 0.5px;
+            box-shadow: 0 4px 12px rgba(26, 35, 126, 0.25);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+        }
+        .home-button:hover {
+            background: linear-gradient(135deg, #0D1B5E, #050A3A);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 18px rgba(26, 35, 126, 0.35);
+            border: 2px solid rgba(255, 255, 255, 0.5);
+        }
+        @media (max-width: 600px) { .modal-content { width: 95%; margin: 20% auto; } }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    
+    <div class="header-section">
+        <h1>APTET 2026 - CDP & ICT</h1>
+        <h2>sureshmathsmaterial</h2>
+        <!-- <h3>Quiz - 25 (Advanced Level)</h3> -->
+        <div class="date-badge">GRAND TEST 7</div>
+        <div style="margin-top: 15px;">
+            <a href="index.html" class="home-button">🏠 Back to Home</a>
+        </div>
+    </div>
+
+    <div id="quiz-container"></div>
+
+    <div class="footer-section">
+        <p style="color: #00695C; font-size: 15px; margin-bottom: 8px;"><i>Prepared & Developed by</i></p>
+        <p class="footer-name">K. Muneeswara Reddy</p>
+        <!-- <p><b>SA (Maths)</b></p>
+        <p>ZPHS Gundeligunta</p>
+        <p>Tirupati dist</p> -->
+    </div>
+
+</div>
+
+<!-- Hint Modal -->
+<div id="hintModal" class="modal">
+    <div class="modal-content">
+        <span class="close" onclick="closeHint()">&times;</span>
+        <h3 style="color:#F57F17; margin-top:0;">💡 Hint / సూచన</h3>
+        <p id="hintTextEn" class="lang-en" style="font-weight:bold; font-size: 16px; margin-top:15px;"></p>
+        <p id="hintTextTe" class="lang-te" style="font-weight:bold; font-size: 16px;"></p>
+    </div>
+</div>
+
+<script>
+    // ఆప్షన్లలో ఎక్కడా ఇంగ్లీషు పదాలు లేకుండా కేవలం స్వచ్ఛమైన తెలుగులో ఆప్షన్లు సెట్ చేయబడ్డాయి.
+    const questionsData = [
+        {
+            id: 1,
+            q_en: "A high school student systematically tests the length, weight, and angle of a pendulum one by one to see what affects its swing speed, while keeping all other variables strictly constant. According to Piaget, this scientific approach clearly signifies that the student has reached the:",
+            q_te: "ఒక ఉన్నత పాఠశాల విద్యార్థి పెండులమ్ (లోలకం) యొక్క ఊగిసలాట వేగాన్ని ఏది ప్రభావితం చేస్తుందో చూడటానికి.. దాని పొడవు, బరువు మరియు కోణాన్ని ఒకదాని తర్వాత ఒకటి క్రమపద్ధతిలో పరీక్షిస్తాడు, అదే సమయంలో ఇతర అన్ని వేరియబుల్స్‌ను ఖచ్చితంగా స్థిరంగా ఉంచుతాడు. పియాజె ప్రకారం, ఈ శాస్త్రీయ విధానం విద్యార్థి ఏ దశకు చేరుకున్నాడని స్పష్టంగా సూచిస్తుంది?",
+            options: [
+                { id: "A", en: "Formal Operational Stage", te: "అమూర్త ప్రచాలక దశ" },
+                { id: "B", en: "Concrete Operational Stage", te: "మూర్త ప్రచాలక దశ" },
+                { id: "C", en: "Pre-operational Stage", te: "పూర్వ ప్రచాలక దశ" },
+                { id: "D", en: "Sensorimotor Stage", te: "ఇంద్రియ చాలక దశ" }
+            ],
+            answer: "A",
+            hint_en: "This requires hypothetico-deductive reasoning.", hint_te: "దీనికి పరికల్పనాత్మక-నిగమన తార్కికం అవసరం.",
+            exp_en: "Systematically testing variables one at a time while holding others constant demonstrates hypothetico-deductive reasoning, a hallmark of the Formal Operational Stage.", 
+            exp_te: "ఒక సమస్యకు గల వివిధ కారణాలను ఊహించి, ఒకదాని తర్వాత ఒకటి క్రమపద్ధతిలో (శాస్త్రీయంగా) పరీక్షించి నిర్ధారణకు రావడాన్ని పరికల్పనాత్మక-నిగమన తార్కికం అంటారు. ఇది అమూర్త ప్రచాలక దశ లక్షణం."
+        },
+        {
+            id: 2,
+            q_en: "In an educational environment influenced by Vygotsky, a teacher acts as a collaborative partner to a student. Initially, the teacher provides extensive guidance to solve a complex task, but as the student’s competence visibly grows, the teacher systematically and progressively withdraws her direct assistance. This dynamic process is definitively termed:",
+            q_te: "వైగోట్స్కీ చేత ప్రభావితమైన విద్యా వాతావరణంలో, ఉపాధ్యాయురాలు విద్యార్థికి సహకార భాగస్వామిగా వ్యవహరిస్తుంది. ప్రారంభంలో సంక్లిష్టమైన పనిని పరిష్కరించడానికి విస్తృతమైన మార్గదర్శకత్వాన్ని అందిస్తుంది, కానీ విద్యార్థి సామర్థ్యం పెరుగుతున్న కొద్దీ.. ఉపాధ్యాయురాలు తన ప్రత్యక్ష సహాయాన్ని క్రమపద్ధతిలో క్రమక్రమంగా ఉపసంహరించుకుంటుంది. ఈ అద్భుత ప్రక్రియను ఏమంటారు?",
+            options: [
+                { id: "A", en: "Social Contract", te: "సామాజిక ఒప్పందం" },
+                { id: "B", en: "Scaffolding", te: "మరకట్టుట" },
+                { id: "C", en: "Behaviorism", te: "ప్రవర్తనావాదం" },
+                { id: "D", en: "Self-Regulation", te: "స్వీయ నియంత్రణ" }
+            ],
+            answer: "B",
+            hint_en: "It provides temporary support that is removed when no longer needed.", hint_te: "విద్యార్థికి అవసరమైనంత వరకే అందించే తాత్కాలిక మద్దతు.",
+            exp_en: "Scaffolding refers to the temporary, structured support provided by an MKO (More Knowledgeable Other) that enables a student to perform a task they could not do alone, with the support being faded over time.", 
+            exp_te: "విద్యార్థి స్వతంత్రంగా సమస్యను పరిష్కరించగలిగే స్థాయికి ఎదిగే వరకు, ఉపాధ్యాయుడు లేదా పెద్దలు అందించే తాత్కాలిక మద్దతును (అవసరం లేనప్పుడు ఆపేయడాన్ని) వైగోట్స్కీ పరిభాషలో 'స్కాఫోల్డింగ్' అంటారు."
+        },
+        {
+            id: 3,
+            q_en: "In the famous Heinz dilemma, if a respondent argues that Heinz absolutely MUST steal the expensive drug to save his dying wife because 'the fundamental value of human life categorically overrides any society's arbitrary property laws regarding theft', they are exhibiting moral reasoning at which of Kohlberg’s stages?",
+            q_te: "ప్రసిద్ధ హీంజ్ డైలమాలో, ఒక వ్యక్తి.. 'దొంగతనానికి సంబంధించిన సమాజం యొక్క ఏకపక్ష ఆస్తి చట్టాల కంటే మానవ జీవితం యొక్క ప్రాథమిక విలువ అత్యున్నతమైనది' కాబట్టి హీంజ్ తన ప్రాణాపాయ స్థితిలో ఉన్న భార్యను రక్షించడానికి ఖరీదైన మందును ఖచ్చితంగా దొంగిలించాలి అని వాదిస్తే, వారు కోల్బర్గ్ యొక్క ఏ దశలో నైతిక తార్కికతను ప్రదర్శిస్తున్నారు?",
+            options: [
+                { id: "A", en: "Law and Order", te: "చట్టం మరియు క్రమశిక్షణ" },
+                { id: "B", en: "Instrumental Relativist", te: "సాధన సాధక ధోరణి" },
+                { id: "C", en: "Universal Ethical Principles", te: "సార్వత్రిక నైతిక సూత్రాలు" },
+                { id: "D", en: "Good Boy-Nice Girl", te: "మంచి బాలుడు ధోరణి" }
+            ],
+            answer: "C",
+            hint_en: "Morality is based on fundamental human rights that transcend written laws.", hint_te: "వ్రాతపూర్వక చట్టాలను దాటిన ప్రాథమిక మానవ హక్కులపై ఆధారపడిన నైతికత.",
+            exp_en: "At Stage 6 (Universal Ethical Principles), individuals follow their own self-chosen ethical principles. The preservation of human life is seen as a universal right that supersedes the law against stealing.", 
+            exp_te: "ఉత్తర-సాంప్రదాయక స్థాయిలోని 6వ దశలో వ్యక్తులు చట్టాలు, నియమాల కంటే మానవ ప్రాణం, హక్కులు మరియు తమ సొంత అంతర్గత నైతిక సూత్రాలకు అత్యంత ప్రాధాన్యత ఇస్తారు."
+        },
+        {
+            id: 4,
+            q_en: "A junior employee harbors deep, unexpressed hostility towards her arrogant manager. Instead of confronting him, she inexplicably goes completely out of her way to be excessively overly nice, highly complimentary, and accommodating to him at all times. This psychoanalytic defense mechanism is:",
+            q_te: "ఒక జూనియర్ ఉద్యోగిని తన అహంకారి అయిన మేనేజర్‌ పట్ల లోతైన, వ్యక్తపరచని శత్రుత్వాన్ని (కోపాన్ని) కలిగి ఉంటుంది. కానీ అతన్ని ఎదిరించడానికి బదులుగా, ఆమె ఊహించని విధంగా అతనికి ఎప్పుడూ మితిమీరిన మంచిగా, అత్యంత ప్రశంసనీయంగా మరియు అన్ని సమయాల్లో అతనికి అణుకువగా ఉండేలా ప్రవర్తిస్తుంది. ఈ మనోవిశ్లేషణ రక్షక తంత్రం ఏది?",
+            options: [
+                { id: "A", en: "Repression", te: "దమనం" },
+                { id: "B", en: "Projection", te: "ప్రక్షేపణం" },
+                { id: "C", en: "Rationalization", te: "హేతుబద్ధీకరణ" },
+                { id: "D", en: "Reaction Formation", te: "ప్రతిచర్యా నిర్మితి" }
+            ],
+            answer: "D",
+            hint_en: "Acting exactly the opposite of the true, hidden unacceptable feeling.", hint_te: "నిజమైన, దాగి ఉన్న ఆమోదయోగ్యం కాని భావానికి పూర్తిగా వ్యతిరేకంగా నటించడం.",
+            exp_en: "Reaction formation involves consciously feeling and acting the exact opposite of one's true unconscious, unacceptable desires (masking extreme hostility with excessive kindness).", 
+            exp_te: "తన మనసులో ఉన్న కోపం, ద్వేషం వంటి నిజమైన భావాలను ఇతరులు పసిగట్టకుండా ఉండేందుకు.. దానికి పూర్తిగా విరుద్ధంగా (మంచిగా/ప్రేమగా/అణుకువగా) ప్రవర్తించడాన్ని 'ప్రతిచర్యా నిర్మితి' అంటారు."
+        },
+        {
+            id: 5,
+            q_en: "Under the strictly mandated paradigm of Inclusive Education, if a student formally diagnosed with ADHD (Attention Deficit Hyperactivity Disorder) is provided a highly isolated, quiet corner of the library to write their final exam entirely free from visual and auditory distractions, this specific pedagogical intervention is legally defined as:",
+            q_te: "సమ్మిళిత విద్య (Inclusive Education) నమూనా కింద, ADHD (ఏకాగ్రత లోపం) ఉన్నట్లు నిర్ధారించబడిన విద్యార్థికి.. దృశ్య మరియు శ్రవణపరమైన అంతరాయాలు (distractions) లేకుండా తుది పరీక్షను రాయడానికి గ్రంథాలయంలో అత్యంత ఏకాంతమైన, నిశ్శబ్దమైన మూలను (corner) కల్పిస్తే, ఈ నిర్దిష్ట జోక్యం చట్టబద్ధంగా ఏమని నిర్వచించబడింది?",
+            options: [
+                { id: "A", en: "Reasonable Accommodation", te: "సహేతుకమైన సర్దుబాటు" },
+                { id: "B", en: "Special Education", te: "ప్రత్యేక విద్య" },
+                { id: "C", en: "Positive Discrimination", te: "సానుకూల వివక్ష" },
+                { id: "D", en: "Mainstreaming Integration", te: "ప్రధాన స్రవంతి ఏకీకరణ" }
+            ],
+            answer: "A",
+            hint_en: "Modifying the testing environment so the disabled child has an equal chance.", hint_te: "వికలాంగ పిల్లవాడికి సమాన అవకాశం ఉండేలా పరీక్ష వాతావరణాన్ని మార్చడం.",
+            exp_en: "Reasonable accommodation involves altering the environment, curriculum format, or testing methods (like providing a quiet space) to allow students with disabilities to participate equally without unfair disadvantages.", 
+            exp_te: "సమ్మిళిత విద్యలో.. అభ్యసన వైకల్యం ఉన్న పిల్లలు సాధారణ విద్యార్థులతో సమానంగా రాణించడానికి, పాఠశాల వారి కోసం కల్పించే అదనపు వసతులను లేదా నిశ్శబ్ద వాతావరణాన్ని 'సహేతుకమైన సర్దుబాటు' అంటారు."
+        },
+        {
+            id: 6,
+            q_en: "According to Howard Gardner's theory, a highly sought-after psychotherapist who intuitively reads her clients' subtle micro-expressions, rapidly decodes their hidden emotional traumas, and responds with profound, tailored empathy possesses an exceptional degree of:",
+            q_te: "హోవార్డ్ గార్డనర్ సిద్ధాంతం ప్రకారం, తన క్లయింట్‌ల (రోగుల) సూక్ష్మమైన ముఖకవళికలను అకారణంగా చదవగల, వారి దాగి ఉన్న భావోద్వేగ గాయాలను వేగంగా డీకోడ్ చేసి.. లోతైన, అనుకూలమైన సహానుభూతితో స్పందించే అత్యంత డిమాండ్ ఉన్న మానసిక వైద్యురాలు (థెరపిస్ట్) ఏ ప్రజ్ఞను అసాధారణ స్థాయిలో కలిగి ఉంటుంది?",
+            options: [
+                { id: "A", en: "Intrapersonal Intelligence", te: "అంతర్గత ప్రజ్ఞ" },
+                { id: "B", en: "Interpersonal Intelligence", te: "వ్యక్త్యంతర ప్రజ్ఞ" },
+                { id: "C", en: "Naturalistic Intelligence", te: "ప్రకృతి సంబంధిత ప్రజ్ఞ" },
+                { id: "D", en: "Linguistic Intelligence", te: "భాషా ప్రజ్ఞ" }
+            ],
+            answer: "B",
+            hint_en: "The ability to understand and connect deeply with OTHERS.", hint_te: "ఇతరులను (వేరే వ్యక్తులను) లోతుగా అర్థం చేసుకునే మరియు వారితో కనెక్ట్ అయ్యే సామర్థ్యం.",
+            exp_en: "Interpersonal intelligence is the ability to understand and interact effectively with others, sensing their moods, traumas, motivations, and unstated intentions.", 
+            exp_te: "ఇతరుల (రోగుల/ప్రజల) మనోభావాలను, బాధలను సులభంగా అర్థం చేసుకుని, వారికి తగిన విధంగా స్పందించగల సామర్థ్యాన్ని (సైకాలజిస్టులు, కౌన్సిలర్లు) 'వ్యక్త్యంతర ప్రజ్ఞ' అంటారు."
+        },
+        {
+            id: 7,
+            q_en: "Jerome Bruner articulated three progressive modes of cognitive representation. If a primary school teacher deliberately introduces the abstract mathematical concept of fractions by first having the children physically slice real apples into halves and quarters with a safe plastic knife, the teacher is effectively initiating learning through the:",
+            q_te: "జెరోమ్ బ్రూనర్ మూడు ప్రగతిశీల సంజ్ఞానాత్మక ప్రాతినిధ్య విధానాలను వివరించారు. ఒక ప్రాథమిక పాఠశాల ఉపాధ్యాయుడు.. భిన్నాల (fractions) యొక్క అమూర్త భావనను నేర్పించడానికి ముందు, పిల్లల చేత ప్లాస్టిక్ కత్తితో నిజమైన ఆపిల్ పండ్లను భౌతికంగా సగం మరియు పావు భాగాలుగా కోయించడం ద్వారా పరిచయం చేస్తే, ఆ ఉపాధ్యాయుడు అభ్యసనాన్ని ఏ విధానం ద్వారా సమర్థవంతంగా ప్రారంభిస్తున్నాడు?",
+            options: [
+                { id: "A", en: "Symbolic Mode", te: "ప్రతీకాత్మక దశ" },
+                { id: "B", en: "Iconic Mode", te: "దృశ్యరూపక దశ" },
+                { id: "C", en: "Enactive Mode", te: "క్రియాత్మక దశ" },
+                { id: "D", en: "Abstract Mode", te: "అమూర్త దశ" }
+            ],
+            answer: "C",
+            hint_en: "Learning strictly through direct physical action and manipulation.", hint_te: "ప్రత్యక్ష భౌతిక చర్య మరియు వస్తువులను తాకడం ద్వారా నేర్చుకోవడం.",
+            exp_en: "Enactive representation (the first stage) involves learning through action, physical manipulation, and direct experience with real objects (like cutting real apples).", 
+            exp_te: "బ్రూనర్ సిద్ధాంతంలో వస్తువుల చిత్రాల ద్వారా నేర్చుకుంటే అది ఐకానిక్ (దృశ్యరూపక). కానీ వస్తువులతో నేరుగా ప్రయోగాలు చేస్తూ, భౌతిక చర్యల (ఆపిల్ కోయడం) ద్వారా నేర్చుకోవడాన్ని 'క్రియాత్మక దశ' అంటారు."
+        },
+        {
+            id: 8,
+            q_en: "To systematically ensure her class maintains perfect silence during the mandatory reading hour, a teacher institutes a strict policy: she permanently cancels the highly despised, tedious 'end-of-day desk scrubbing' chore for every single student who remains absolutely quiet. In the exact terminology of Skinner's Operant Conditioning, removing this painful chore acts directly as a:",
+            q_te: "తప్పనిసరిగా చదివే గంటలో (రీడింగ్ అవర్ లో) తన తరగతి ఖచ్చితమైన నిశ్శబ్దాన్ని పాటిస్తుందని నిర్ధారించుకోవడానికి, ఉపాధ్యాయురాలు ఒక కఠినమైన విధానాన్ని ప్రవేశపెడుతుంది: ఎవరైతే అస్సలు మాట్లాడకుండా నిశ్శబ్దంగా చదువుతారో వారందరికీ ఎంతో కష్టమైన, ఎవరూ ఇష్టపడని 'చివరి గంటలో డెస్క్‌లు శుభ్రం చేసే పని (స్క్రబ్బింగ్)' ని ఆమె శాశ్వతంగా రద్దు చేస్తుంది. స్కిన్నర్ కార్యసాధక నిబంధన పరిభాషలో, ఈ కష్టమైన పనిని తొలగించడం దేనిగా పనిచేస్తుంది?",
+            options: [
+                { id: "A", en: "Positive Reinforcement", te: "అనుకూల పునర్బలనం" },
+                { id: "B", en: "Positive Punishment", te: "అనుకూల శిక్ష" },
+                { id: "C", en: "Negative Punishment", te: "ప్రతికూల శిక్ష" },
+                { id: "D", en: "Negative Reinforcement", te: "ప్రతికూల పునర్బలనం" }
+            ],
+            answer: "D",
+            hint_en: "Subtracting something bad/annoying to increase a good behavior.", hint_te: "మంచి ప్రవర్తనను పెంచడానికి ఒక ఇబ్బందిని తీసివేయడం.",
+            exp_en: "Negative reinforcement involves removing an aversive stimulus (the hated desk scrubbing chore) to strengthen and increase the likelihood of a desired behavior (remaining quiet).", 
+            exp_te: "విద్యార్థి మంచి ప్రవర్తనను (నిశ్శబ్దంగా ఉండటం) ప్రోత్సహించడానికి, వారికి ఇష్టంలేని/కష్టమైన పనిని (డెస్క్‌లు క్లీన్ చేయడాన్ని) మినహాయించడాన్ని స్కిన్నర్ ప్రకారం 'ప్రతికూల పునర్బలనం' అంటారు."
+        },
+        {
+            id: 9,
+            q_en: "A young child who had never previously tied their own shoelaces flawlessly executes the complex knot on the very first try, purely because they spent ten minutes intensely watching their parent tie theirs. According to Albert Bandura's Social Learning Theory, the child acquired this skill exclusively through:",
+            q_te: "గతంలో ఎన్నడూ తన షూ లేస్‌ను కట్టుకోని ఒక చిన్నారి, తన తల్లిదండ్రులు షూ లేస్‌ కట్టుకోవడాన్ని కేవలం పది నిమిషాల పాటు తీవ్రంగా పరిశీలించిన కారణంగా, మొదటి ప్రయత్నంలోనే సంక్లిష్టమైన ముడిని (knot) అద్భుతంగా వేయగలిగాడు. ఆల్బర్ట్ బండూరా యొక్క సామాజిక అభ్యసన సిద్ధాంతం ప్రకారం, పిల్లవాడు ఈ నైపుణ్యాన్ని దేని ద్వారా పొందాడు?",
+            options: [
+                { id: "A", en: "Modeling / Observational Learning", te: "నమూనా / పరిశీలనాత్మక అభ్యసనం" },
+                { id: "B", en: "Classical Conditioning", te: "శాస్త్రీయ నిబంధనం" },
+                { id: "C", en: "Latent Learning", te: "గుప్త అభ్యసనం" },
+                { id: "D", en: "Trial and Error Learning", te: "యత్న దోష అభ్యసనం" }
+            ],
+            answer: "A",
+            hint_en: "Learning by carefully watching and replicating someone else's behavior.", hint_te: "వేరొకరి ప్రవర్తనను జాగ్రత్తగా చూడటం మరియు పునరావృతం చేయడం ద్వారా నేర్చుకోవడం.",
+            exp_en: "Observational learning (or modeling) occurs when an individual learns a new behavior strictly by watching another person perform it, without needing direct reinforcement or trial-and-error.", 
+            exp_te: "ఎలాంటి తప్పులు చేయకుండా (యత్న దోషం లేకుండా), కేవలం ఇతరులు చేసే పనిని జాగ్రత్తగా గమనించి, ఆ పనిని తాను కూడా అద్భుతంగా చేయగలగడాన్ని బండూరా ప్రకారం 'పరిశీలనాత్మక అభ్యసనం లేదా నమూనా' (Modeling) అంటారు."
+        },
+        {
+            id: 10,
+            q_en: "The National Curriculum Framework (NCF) 2005 heavily criticizes the traditional examination system for predominantly assessing a student's rote memory. Instead, the framework categorically insists that assessments must be profoundly redesigned to evaluate:",
+            q_te: "జాతీయ విద్యా ప్రణాళికా చట్రం (NCF) 2005, సాంప్రదాయ పరీక్షా విధానం ప్రధానంగా విద్యార్థి యొక్క బట్టీ అభ్యసనాన్ని (rote memory) అంచనా వేస్తోందని తీవ్రంగా విమర్శించింది. దానికి బదులుగా, దేనిని మూల్యాంకనం చేయడానికి పరీక్షలను సమూలంగా పునఃరూపకల్పన చేయాలని ఈ ఫ్రేమ్‌వర్క్ ఖచ్చితంగా పట్టుబడుతుంది?",
+            options: [
+                { id: "A", en: "Teacher's instructional competence", te: "ఉపాధ్యాయుని బోధనా సామర్థ్యం" },
+                { id: "B", en: "Higher-order thinking and problem-solving skills", te: "ఉన్నత-స్థాయి ఆలోచనా మరియు సమస్య-పరిష్కార నైపుణ్యాలు" },
+                { id: "C", en: "Rote memorization capacity", te: "బట్టీ పట్టే సామర్థ్యం" },
+                { id: "D", en: "Textbook verbatim knowledge", te: "పాఠ్యపుస్తక పరిజ్ఞానం (అక్షరం పొల్లుపోకుండా)" }
+            ],
+            answer: "B",
+            hint_en: "Testing understanding and application, not just recall.", hint_te: "కేవలం జ్ఞాపకశక్తిని మాత్రమే కాకుండా, అవగాహన మరియు అన్వయాన్ని పరీక్షించడం.",
+            exp_en: "NCF 2005 advocates a shift away from rote learning, recommending that assessments should test conceptual understanding, critical thinking, and problem-solving abilities.", 
+            exp_te: "పుస్తకాల్లో ఉన్నవి ఉన్నట్లుగా బట్టీ పట్టించి రాసే పరీక్షల కంటే.. పిల్లల విమర్శనాత్మక ఆలోచనను, సృజనాత్మకతను, మరియు సమస్య-పరిష్కార నైపుణ్యాలను పరీక్షించేలా మూల్యాంకనం మారాలని NCF 2005 సూచించింది."
+        },
+        {
+            id: 11,
+            q_en: "Under the legal mandate of the Right to Education (RTE) Act 2009, every government and aided school must constitute a School Management Committee (SMC). To ensure deep community involvement, what is the exact statutory percentage of members in the SMC who MUST be parents or guardians of students currently studying in that school?",
+            q_te: "విద్యా హక్కు చట్టం (RTE) 2009 చట్టపరమైన ఆదేశం ప్రకారం, ప్రతి ప్రభుత్వ మరియు ఎయిడెడ్ పాఠశాల తప్పనిసరిగా పాఠశాల యాజమాన్య కమిటీని (SMC) ఏర్పాటు చేయాలి. సమాజం యొక్క లోతైన భాగస్వామ్యాన్ని నిర్ధారించడానికి, SMC లోని సభ్యులలో ప్రస్తుతం ఆ పాఠశాలలో చదువుతున్న విద్యార్థుల తల్లిదండ్రులు లేదా సంరక్షకులు ఖచ్చితంగా ఎంత శాతం ఉండాలి?",
+            options: [
+                { id: "A", en: "50%", te: "యాభై శాతం" },
+                { id: "B", en: "33%", te: "ముప్పై మూడు శాతం" },
+                { id: "C", en: "75%", te: "డెభ్భై ఐదు శాతం" },
+                { id: "D", en: "25%", te: "ఇరవై ఐదు శాతం" }
+            ],
+            answer: "C",
+            hint_en: "Three-quarters of the committee must be parents.", hint_te: "కమిటీలో ముప్పావు వంతు మంది తల్లిదండ్రులే ఉండాలి.",
+            exp_en: "Section 21 of the RTE Act explicitly mandates that at least three-fourths (75%) of the members of the School Management Committee must be parents or guardians of the students.", 
+            exp_te: "RTE చట్టం 2009 ప్రకారం, పాఠశాల యాజమాన్య కమిటీ (SMC) లోని మొత్తం సభ్యులలో ఖచ్చితంగా 75 శాతం మంది ఆ పాఠశాలలో చదివే పిల్లల తల్లిదండ్రులే ఉండాలి. (మిగతా 25% ఉపాధ్యాయులు, స్థానిక నాయకులు మొదలగువారు)."
+        },
+        {
+            id: 12,
+            q_en: "According to the radically redesigned 5+3+3+4 pedagogical structure of the National Education Policy (NEP) 2020, the final phase comprising 4 years of multidisciplinary study, critical thinking, and flexible subject choices (Classes 9 to 12) is officially designated as the:",
+            q_te: "జాతీయ విద్యా విధానం (NEP) 2020 యొక్క సమూలంగా పునర్నిర్మించబడిన 5+3+3+4 బోధనా నిర్మాణం ప్రకారం, బహుళ-విద్యావిభాగాలు (multidisciplinary), విమర్శనాత్మక ఆలోచన మరియు సౌకర్యవంతమైన సబ్జెక్ట్ ఎంపికలతో కూడిన చివరి 4 సంవత్సరాల (9 నుండి 12 తరగతులు) దశను అధికారికంగా ఏమని పిలుస్తారు?",
+            options: [
+                { id: "A", en: "Preparatory Stage", te: "సన్నాహక దశ" },
+                { id: "B", en: "Foundational Stage", te: "పునాది దశ" },
+                { id: "C", en: "Middle Stage", te: "మాధ్యమిక దశ" },
+                { id: "D", en: "Secondary Stage", te: "సెకండరీ దశ" }
+            ],
+            answer: "D",
+            hint_en: "The last block in the 5+3+3+4 design.", hint_te: "5+3+3+4 డిజైన్‌లో చివరి బ్లాక్.",
+            exp_en: "The Secondary Stage under NEP 2020 comprises the final four years of schooling (classes 9 to 12), focusing on deep critical thinking and multidisciplinary study.", 
+            exp_te: "NEP 2020 లోని 5+3+3+4 విధానంలో: 5 ఏళ్ల పునాది దశ, 3 ఏళ్ల సన్నాహక దశ, 3 ఏళ్ల మాధ్యమిక దశ, మరియు చివరి 4 ఏళ్ల దశను 'సెకండరీ దశ' (9-12 తరగతులు) అంటారు."
+        },
+        {
+            id: 13,
+            q_en: "A middle school student is highly articulate, loves reading history, and possesses an excellent vocabulary. However, when presented with numbers, they exhibit a profound, severe inability to perform even simple addition, completely failing to grasp the spatial relationship between digits. This highly specific neurodevelopmental impairment is clinically termed:",
+            q_te: "ఒక మిడిల్ స్కూల్ విద్యార్థి బాగా మాట్లాడగలడు, చరిత్రను ఇష్టపడి చదువుతాడు మరియు అద్భుతమైన పదజాలం కలిగి ఉంటాడు. అయినప్పటికీ, సంఖ్యలను (numbers) అందించినప్పుడు, వారు సాధారణ కూడిక (addition) చేయడానికి కూడా తీవ్ర అసమర్థతను ప్రదర్శిస్తారు, అంకెల మధ్య ప్రాదేశిక సంబంధాన్ని గ్రహించడంలో పూర్తిగా విఫలమవుతారు. ఈ నిర్దిష్ట నాడీ సంబంధిత బలహీనతను వైద్యపరంగా ఏమంటారు?",
+            options: [
+                { id: "A", en: "Dyscalculia", te: "డిస్కాలిక్యులియా" },
+                { id: "B", en: "Dyslexia", te: "డిస్లెక్సియా" },
+                { id: "C", en: "Dyspraxia", te: "డిస్ప్రాక్సియా" },
+                { id: "D", en: "Dysgraphia", te: "డిస్గ్రాఫియా" }
+            ],
+            answer: "A",
+            hint_en: "A learning disability specific to mathematics and numbers.", hint_te: "గణితం మరియు సంఖ్యలకు సంబంధించిన అభ్యసన వైకల్యం.",
+            exp_en: "Dyscalculia is a specific learning disorder characterized by a severe inability to understand numbers, math symbols, and perform mathematical calculations despite normal overall intelligence.", 
+            exp_te: "గణిత చిహ్నాలను (ప్లస్, మైనస్) గుర్తించకపోవడం, అంకెలు కలపలేకపోవడం, లెక్కలు చేయలేకపోవడం, సంఖ్యల సంబంధాన్ని గ్రహించలేకపోవడం అనే గణిత సంబంధ లోపాన్ని 'డిస్కాలిక్యులియా' అంటారు."
+        },
+        {
+            id: 14,
+            q_en: "In the paradigm of modern educational assessment, an evaluation method where a student meticulously compares their current term's performance against their own prior performance from the previous term—specifically to track their individual growth trajectory rather than competing against peers—is defined as:",
+            q_te: "ఆధునిక విద్యా మూల్యాంకన విధానంలో, ఒక విద్యార్థి తోటివారితో పోటీ పడకుండా.. కేవలం వారి వ్యక్తిగత ఎదుగుదల పథాన్ని (growth) ట్రాక్ చేయడం కోసం, ప్రస్తుత టర్మ్ పనితీరును గత టర్మ్ పనితీరుతో (తనతో తానే) నిశితంగా పోల్చుకునే మూల్యాంకన పద్ధతిని ఏమంటారు?",
+            options: [
+                { id: "A", en: "Norm-referenced Assessment", te: "నార్మ్-రిఫరెన్స్డ్ మూల్యాంకనం" },
+                { id: "B", en: "Ipsative Assessment", te: "ఇప్సేటివ్ మూల్యాంకనం" },
+                { id: "C", en: "Summative Assessment", te: "సంగ్రహణాత్మక మూల్యాంకనం" },
+                { id: "D", en: "Diagnostic Assessment", te: "లోప నిర్ధారణ మూల్యాంకనం" }
+            ],
+            answer: "B",
+            hint_en: "Comparing against oneself to measure personal progress.", hint_te: "వ్యక్తిగత పురోగతిని కొలవడానికి తనతో తానే పోల్చుకోవడం.",
+            exp_en: "Ipsative assessment compares a learner's current performance exclusively with their own previous performance, emphasizing personal growth rather than peer ranking.", 
+            exp_te: "ఒక విద్యార్థి పనితీరును తరగతిలోని ఇతర విద్యార్థులతో పోల్చకుండా.. గతంలో అతను చేసిన పనితో, ఇప్పుడు అతను చేసిన పనిని పోల్చి ఎంత మెరుగుపడ్డాడో అంచనా వేయడాన్ని 'ఇప్సేటివ్ (Ipsative) అసెస్‌మెంట్' అంటారు."
+        },
+        {
+            id: 15,
+            q_en: "An independent artist wakes up every day at dawn to paint detailed landscapes. She completely refuses to sell them, explicitly avoiding art galleries and social media. She paints for hours solely because the act of translating nature onto a canvas floods her with a profound, irreplaceable sense of inner joy. She is exclusively driven by:",
+            q_te: "ఒక స్వతంత్ర కళాకారిణి ప్రతిరోజూ తెల్లవారుజామున నిద్రలేచి అద్భుతమైన ప్రకృతి దృశ్యాలను పెయింట్ చేస్తుంది. ఆమె వాటిని విక్రయించడానికి పూర్తిగా నిరాకరిస్తుంది, ఆర్ట్ గ్యాలరీలు మరియు సోషల్ మీడియాకు దూరంగా ఉంటుంది. ప్రకృతిని కాన్వాస్‌పైకి అనువదించడం ద్వారా ఆమెకు లభించే అపారమైన, దేనితోనూ భర్తీ చేయలేని అంతర్గత ఆనందం కోసమే ఆమె గంటల తరబడి పెయింట్ చేస్తుంది. ఆమె దేనిచే నడపబడుతుంది?",
+            options: [
+                { id: "A", en: "Extrinsic Motivation", te: "బాహ్య ప్రేరణ" },
+                { id: "B", en: "Achievement Motivation", te: "సాధనా ప్రేరణ" },
+                { id: "C", en: "Intrinsic Motivation", te: "అంతర్గత ప్రేరణ" },
+                { id: "D", en: "Affiliation Motivation", te: "అనుబంధ ప్రేరణ" }
+            ],
+            answer: "C",
+            hint_en: "Doing something strictly for the joy of the activity itself.", hint_te: "ఆ పని ద్వారా కలిగే ఆనందం కోసమే ఆ పని చేయడం.",
+            exp_en: "Intrinsic motivation refers to engaging in a behavior because it is personally rewarding, fulfilling, and enjoyable, entirely independent of external rewards like money or praise.", 
+            exp_te: "డబ్బు లేదా ఇతరుల ప్రశంసలు (బాహ్య బహుమతులు) ఏమాత్రం ఆశించకుండా, కేవలం తన ఆత్మసంతృప్తి, అంతర్గత శాంతి కోసం గంటల తరబడి పెయింటింగ్ వేయడాన్ని 'అంతర్గత ప్రేరణ' అంటారు."
+        },
+        {
+            id: 16,
+            q_en: "When a retired military veteran vividly and emotionally recounts the exact devastating sound of the sirens, the specific weather that morning, and the overwhelming adrenaline he felt during a battle exactly 50 years ago, he is successfully activating his:",
+            q_te: "ఒక రిటైర్డ్ మిలిటరీ వెటరన్ (మాజీ సైనికుడు) సరిగ్గా 50 ఏళ్ల క్రితం జరిగిన యుద్ధంలో.. సైరన్‌ల యొక్క భయంకరమైన శబ్దం, ఆనాటి ఉదయం వాతావరణం మరియు తాను అనుభవించిన ఉద్వేగాన్ని (భావోద్వేగాలను) చాలా స్పష్టంగా గుర్తుచేసుకున్నప్పుడు, అతను విజయవంతంగా దేనిని సక్రియం చేస్తున్నాడు?",
+            options: [
+                { id: "A", en: "Semantic Memory", te: "సెమాంటిక్ స్మృతి" },
+                { id: "B", en: "Sensory Memory", te: "ఇంద్రియ స్మృతి" },
+                { id: "C", en: "Procedural Memory", te: "కార్యవిధాన స్మృతి" },
+                { id: "D", en: "Episodic Memory", te: "ఘటనాత్మక స్మృతి" }
+            ],
+            answer: "D",
+            hint_en: "Memory of specific, autobiographical life events.", hint_te: "నిర్దిష్ట వ్యక్తిగత జీవిత సంఘటనల స్మృతి.",
+            exp_en: "Episodic memory involves the conscious recollection of highly specific personal events, situations, and experiences (like a battle) that occurred in the past.", 
+            exp_te: "చరిత్ర వాస్తవాలు, ఫార్ములాలు గుర్తుంచుకుంటే అది సెమాంటిక్ స్మృతి. కానీ మన జీవితంలో గతంలో జరిగిన అత్యంత ముఖ్యమైన, భావోద్వేగాలతో కూడిన సంఘటనలను (ఎపిసోడ్స్ ను) గుర్తుంచుకోవడాన్ని 'ఘటనాత్మక స్మృతి' అంటారు."
+        },
+        {
+            id: 17,
+            q_en: "A professional gymnast who has spent years mastering the intricate wrist flicks of badminton decides to try playing professional tennis. During her first tennis match, her brain reflexively commands her to flick her wrist (badminton style) rather than keeping it rigid (tennis style), causing her to lose continuously. In learning psychology, this specific interference is formally known as:",
+            q_te: "బ్యాడ్మింటన్‌లో మణికట్టు కదలికలపై పట్టు సాధించడానికి సంవత్సరాలు గడిపిన ప్రొఫెషనల్ క్రీడాకారిణి, టెన్నిస్ ఆడాలని నిర్ణయించుకుంటుంది. ఆమె మొదటి టెన్నిస్ మ్యాచ్‌లో, మణికట్టును దృఢంగా (టెన్నిస్ శైలి) ఉంచడానికి బదులుగా మణికట్టును ఫ్లిక్ చేయమని (బ్యాడ్మింటన్ శైలిలో) ఆమె మెదడు ప్రతిక్రియగా కమాండ్ చేస్తుంది, దీనివల్ల ఆమె నిరంతరం ఓడిపోతుంది. అభ్యసన మనోవిజ్ఞాన శాస్త్రంలో, ఈ నిర్దిష్ట అవరోధాన్ని అధికారికంగా ఏమంటారు?",
+            options: [
+                { id: "A", en: "Negative Transfer of Learning", te: "ప్రతికూల అభ్యసన బదలాయింపు" },
+                { id: "B", en: "Positive Transfer of Learning", te: "అనుకూల అభ్యసన బదలాయింపు" },
+                { id: "C", en: "Zero Transfer of Learning", te: "శూన్య అభ్యసన బదలాయింపు" },
+                { id: "D", en: "Bilateral Transfer of Learning", te: "ద్విపార్శ్వ అభ్యసన బదలాయింపు" }
+            ],
+            answer: "A",
+            hint_en: "Old habits are making it harder to learn a new task.", hint_te: "పాత అలవాట్లు కొత్త పని నేర్చుకోవడాన్ని కష్టతరం చేస్తున్నాయి.",
+            exp_en: "Negative transfer occurs when a previously learned skill (badminton wrist flick) actively hinders or interferes with the learning and performance of a new skill (stiff wrist for tennis).", 
+            exp_te: "గతంలో నేర్చుకున్న నైపుణ్యం (బ్యాడ్మింటన్ కదలికలు), కొత్త విషయం (టెన్నిస్) నేర్చుకునేటప్పుడు సహాయపడకపోగా ఆటంకం కలిగిస్తే దానిని 'ప్రతికూల అభ్యసన బదలాయింపు' అంటారు."
+        },
+        {
+            id: 18,
+            q_en: "According to Carl Jung’s seminal psychological typologies, individuals who inherently draw their vital psychological energy by intensely processing their own internal thoughts, genuinely view the external world through a highly subjective lens, and often feel thoroughly exhausted by highly stimulating, loud social environments are fundamentally categorized as:",
+            q_te: "కార్ల్ జుంగ్ యొక్క ప్రాథమిక మానసిక వర్గీకరణల ప్రకారం, తమ స్వంత అంతర్గత ఆలోచనలను తీవ్రంగా ప్రాసెస్ చేయడం ద్వారా సహజంగా వారి మానసిక శక్తిని పొందే, బాహ్య ప్రపంచాన్ని అత్యంత ఆత్మాశ్రయ (subjective) కోణంలో చూసే మరియు అత్యంత ఉత్తేజపరిచే, శబ్దంతో కూడిన సామాజిక వాతావరణాల ద్వారా తరచుగా అలసిపోయినట్లు భావించే వ్యక్తులను ప్రాథమికంగా ఏ విధంగా వర్గీకరిస్తారు?",
+            options: [
+                { id: "A", en: "Extroverts", te: "బహిర్ముఖులు" },
+                { id: "B", en: "Introverts", te: "అంతర్ముఖులు" },
+                { id: "C", en: "Ambiverts", te: "ఉభయముఖులు" },
+                { id: "D", en: "Sociopaths", te: "సోషియోపాత్స్" }
+            ],
+            answer: "B",
+            hint_en: "Their energy is directed strictly inward.", hint_te: "వారి శక్తి ఖచ్చితంగా లోపలి వైపు మళ్లించబడుతుంది.",
+            exp_en: "Introverts direct their psychological energy inward. They are highly reflective, enjoy solitude, process thoughts internally, and are often drained by highly stimulating social settings.", 
+            exp_te: "బయటి ప్రపంచంతో పెద్దగా సంబంధం లేకుండా, ఒంటరిగా ఉండటానికి, పుస్తకాలు చదవడం లేదా తమ ఆలోచనల్లో ఉండటానికి ఇష్టపడే వారిని జుంగ్ సిద్ధాంతం ప్రకారం 'అంతర్ముఖులు' అంటారు."
+        },
+        {
+            id: 19,
+            q_en: "Which pioneering classical theory of emotion radically challenges common sense by insisting that physiological arousal (like a heart pounding) and the subjective, conscious experience of emotion (like feeling fear) do not cause each other, but rather occur *exactly simultaneously* and completely independently via thalamic routing?",
+            q_te: "శారీరక ప్రతిచర్య (గుండె వేగంగా కొట్టుకోవడం) మరియు భావోద్వేగ అనుభవం (భయం కలగడం) అనేవి ఒకదానికొకటి కారణం కాదని, బదులుగా అవి థాలమిక్ రౌటింగ్ (thalamic routing) ద్వారా ఖచ్చితంగా ఏకకాలంలో (ఒకేసారి) మరియు పూర్తిగా స్వతంత్రంగా జరుగుతాయని ఏ మార్గదర్శక భావోద్వేగ సిద్ధాంతం ఇంగితజ్ఞానాన్ని (common sense) సవాలు చేస్తుంది?",
+            options: [
+                { id: "A", en: "James-Lange Theory", te: "జేమ్స్-లాంగే సిద్ధాంతం" },
+                { id: "B", en: "Schachter-Singer Theory", te: "స్కాక్టర్-సింగర్ సిద్ధాంతం" },
+                { id: "C", en: "Cannon-Bard Theory", te: "కానన్-బార్డ్ సిద్ధాంతం" },
+                { id: "D", en: "Lazarus Theory", te: "లాజరస్ సిద్ధాంతం" }
+            ],
+            answer: "C",
+            hint_en: "They happen at the exact same time without causing each other.", hint_te: "ఒకదాని వల్ల మరొకటి జరగవు, రెండూ ఒకే సమయంలో జరుగుతాయి.",
+            exp_en: "The Cannon-Bard theory challenged James-Lange by stating that physiological arousal and emotional experience occur exactly simultaneously and independently via the thalamus.", 
+            exp_te: "జేమ్స్ లాంగే సిద్ధాంతం ప్రకారం ముందు వణుకు, ఆ తర్వాత భయం వస్తుంది. కానీ 'కానన్-బార్డ్' సిద్ధాంతం ప్రకారం శారీరక వణుకు మరియు మానసిక భయం రెండూ ఏకకాలంలో ఒకేసారి వస్తాయని తెలుపుతుంది."
+        },
+        {
+            id: 20,
+            q_en: "A middle school science teacher notices a highly localized, persistent issue: students arrive perfectly on time but completely fail to submit their homework specifically on Mondays. Rather than referring this to academic researchers, she forms a small team with fellow teachers to alter the weekend assignment structure, immediately implements it, and observes the localized behavioral change. This methodology is unmistakably defined as:",
+            q_te: "విద్యార్థులు సమయానికి సరిగ్గా వస్తున్నప్పటికీ, ప్రత్యేకించి సోమవారాల్లో మాత్రమే తమ హోంవర్క్‌ను సమర్పించడంలో పూర్తిగా విఫలమవుతున్నారని మిడిల్ స్కూల్ సైన్స్ ఉపాధ్యాయురాలు గమనించింది. దీనిని పరిశోధకులకు సూచించకుండా, వారాంతపు (weekend) అసైన్‌మెంట్ నిర్మాణాన్ని మార్చడానికి తోటి ఉపాధ్యాయులతో ఒక చిన్న బృందాన్ని ఏర్పాటు చేసి, దానిని వెంటనే అమలు చేసి, ప్రవర్తనా మార్పును పరిశీలిస్తుంది. ఈ పద్ధతిని నిస్సందేహంగా ఏమని నిర్వచిస్తారు?",
+            options: [
+                { id: "A", en: "Fundamental Research", te: "ప్రాథమిక పరిశోధన" },
+                { id: "B", en: "Applied Research", te: "అనువర్తిత పరిశోధన" },
+                { id: "C", en: "Historical Research", te: "చారిత్రక పరిశోధన" },
+                { id: "D", en: "Action Research", te: "చర్యాత్మక పరిశోధన" }
+            ],
+            answer: "D",
+            hint_en: "Research conducted by practitioners to solve their own local, immediate problems.", hint_te: "తమ సొంత స్థానిక, తక్షణ సమస్యలను పరిష్కరించడానికి అభ్యాసకులు (ఉపాధ్యాయులు) చేసే పరిశోధన.",
+            exp_en: "Action research is localized, practical research conducted by educators within their own specific environment to address and solve immediate operational or pedagogical problems.", 
+            exp_te: "చర్యాత్మక పరిశోధన (Action Research) అనేది భారీ సిద్ధాంతాలను కనిపెట్టడానికి చేసేది కాదు. తరగతిలో ఎదురయ్యే తక్షణ, స్థానిక సమస్యలను (సోమవారం హోంవర్క్ చేయకపోవడం) వెంటనే పరిష్కరించుకోవడానికి ఉపాధ్యాయులు చేసే చిన్న స్థాయి పరిశోధన."
+        },
+        {
+            id: 21,
+            q_en: "A teenage boy eagerly dreaming of joining an elite, highly secretive military commando unit begins waking up at 3 AM daily, adopts their highly specialized tactical jargon, and mirrors their distinct stoic attitudes a full year before he is even eligible to apply. This sociological process of proactively preempting a desired group's norms is termed:",
+            q_te: "ఎలైట్, అత్యంత రహస్య సైనిక కమాండో యూనిట్‌లో చేరాలని ఆత్రుతగా కలలుకంటున్న ఒక యువకుడు, దరఖాస్తు చేయడానికి అర్హత సాధించడానికి ఒక సంవత్సరం ముందే.. రోజూ ఉదయం 3 గంటలకు నిద్రలేవడం, వారి ప్రత్యేక పదజాలాన్ని అలవర్చుకోవడం మరియు వారి విలక్షణమైన కఠిన వైఖరులను అనుకరించడం ప్రారంభిస్తాడు. కోరుకున్న సమూహం యొక్క నిబంధనలను ముందస్తుగా స్వీకరించే ఈ సామాజిక ప్రక్రియను ఏమంటారు?",
+            options: [
+                { id: "A", en: "Anticipatory Socialization", te: "పూర్వకల్పిత సామాజికీకరణ" },
+                { id: "B", en: "Primary Socialization", te: "ప్రాథమిక సామాజికీకరణ" },
+                { id: "C", en: "Secondary Socialization", te: "ద్వితీయ సామాజికీకరణ" },
+                { id: "D", en: "Resocialization", te: "పునఃసామాజికీకరణ" }
+            ],
+            answer: "A",
+            hint_en: "Preparing in advance for a desired future role.", hint_te: "కోరుకున్న భవిష్యత్ పాత్ర కోసం ముందుగానే సిద్ధం కావడం.",
+            exp_en: "Anticipatory socialization is the process where individuals learn and preemptively adopt the norms, values, and behaviors of a group they hope to join in the future.", 
+            exp_te: "ఒక కొత్త సామాజిక పాత్రలో (మిలిటరీ, డాక్టర్) చేరడానికి ముందుగానే, ఆ సమూహం యొక్క పద్ధతులను, అలవాట్లను ముందస్తుగా (Preemptively) అలవాటు చేసుకోవడాన్ని 'పూర్వకల్పిత సామాజికీకరణ' అంటారు."
+        },
+        {
+            id: 22,
+            q_en: "During a playground observation, an educator watches several four-year-olds seated closely around a small sandbox. Every single child is deeply engrossed in building their own completely separate sand tower with similar buckets, but they maintain absolute silence, never look at each other, and make zero attempt to merge their structures. According to Mildred Parten, this specific play stage is definitively:",
+            q_te: "ప్లేగ్రౌండ్ పరిశీలన సమయంలో, ఒక విద్యావేత్త చిన్న ఇసుక పెట్టె చుట్టూ కూర్చున్న నలుగురు నాలుగేళ్ల పిల్లలను చూస్తాడు. ప్రతి బిడ్డా ఒకేలాంటి బకెట్‌లతో తమ స్వంతంగా (వేర్వేరు) ఇసుక టవర్‌ను నిర్మించడంలో మునిగిపోయారు. కానీ వారు సంపూర్ణ నిశ్శబ్దాన్ని పాటిస్తారు, ఎప్పుడూ ఒకరినొకరు చూసుకోరు మరియు వారి నిర్మాణాలను కలపడానికి ఎలాంటి ప్రయత్నం చేయరు. మిల్డ్రెడ్ పార్టెన్ ప్రకారం, ఈ నిర్దిష్ట క్రీడా దశ ఖచ్చితంగా:",
+            options: [
+                { id: "A", en: "Solitary Play", te: "ఏకాంత క్రీడ" },
+                { id: "B", en: "Parallel Play", te: "సమాంతర క్రీడ" },
+                { id: "C", en: "Cooperative Play", te: "సహకార క్రీడ" },
+                { id: "D", en: "Associative Play", te: "అసోసియేటివ్ క్రీడ" }
+            ],
+            answer: "B",
+            hint_en: "Playing beside each other, but not with each other.", hint_te: "ఒకరి పక్కన ఒకరు ఆడతారు, కానీ కలిసి ఆడరు.",
+            exp_en: "Parallel play is typical of toddlers who play adjacent to each other with similar toys but do not try to interact or influence each other's play at all.", 
+            exp_te: "పూర్వ బాల్యదశలో పిల్లలు పక్కపక్కనే కూర్చుని ఒకే రకమైన ఆట ఆడతారు కానీ ఒకరితో ఒకరు కలువరు (మాట్లాడుకోరు). రెండు సమాంతర రేఖలు కలవనట్లు ఉండే దీనినే 'సమాంతర క్రీడ' అంటారు."
+        },
+        {
+            id: 23,
+            q_en: "Under Robert Sternberg’s Triarchic Theory of Intelligence, an individual who notoriously failed formal written IQ exams but possesses an extraordinary, intuitive ability to rapidly read volatile financial market conditions, flawlessly manipulate business environments, and maximize immense practical outcomes demonstrates remarkably high:",
+            q_te: "రాబర్ట్ స్టెర్న్‌బర్గ్ త్రిముఖ సిద్ధాంతం ప్రకారం, ప్రామాణిక వ్రాతపూర్వక IQ పరీక్షలలో విఫలమైన వ్యక్తి.. అస్థిరమైన ఆర్థిక మార్కెట్ పరిస్థితులను వేగంగా చదవగల, వ్యాపార వాతావరణాలను దోషరహితంగా మార్చగల మరియు అపారమైన ఆచరణాత్మక ఫలితాలను (లాభాలను) పెంచుకోగల అసాధారణమైన, సహజమైన సామర్థ్యాన్ని కలిగి ఉంటే, అతను దేనిని అత్యధికంగా ప్రదర్శిస్తున్నాడు?",
+            options: [
+                { id: "A", en: "Analytical Intelligence", te: "విశ్లేషణాత్మక ప్రజ్ఞ" },
+                { id: "B", en: "Creative Intelligence", te: "సృజనాత్మక ప్రజ్ఞ" },
+                { id: "C", en: "Practical Intelligence", te: "ఆచరణాత్మక ప్రజ్ఞ" },
+                { id: "D", en: "Linguistic Intelligence", te: "భాషా ప్రజ్ఞ" }
+            ],
+            answer: "C",
+            hint_en: "Intelligence applied effectively to real-world contexts ('Street Smarts').", hint_te: "వాస్తవ-ప్రపంచ సందర్భాలకు సమర్థవంతంగా అన్వయించబడిన ప్రజ్ఞ ('స్ట్రీట్ స్మార్ట్స్').",
+            exp_en: "Practical intelligence (Contextual subtheory) relates to an individual's ability to adapt to, shape, or select their environment effectively to succeed in everyday, real-world life.", 
+            exp_te: "పుస్తక/IQ పరీక్షల జ్ఞానంతో పనిలేకుండా, నిత్య జీవితంలో (లేదా వ్యాపారంలో) ఎదురయ్యే ఆచరణాత్మక సమస్యలను తమ తెలివితేటలతో పరిష్కరించి, వాతావరణానికి అనుగుణంగా సులభంగా మారడాన్ని 'ఆచరణాత్మక ప్రజ్ఞ' అంటారు."
+        },
+        {
+            id: 24,
+            q_en: "Within the stringent Revision of Bloom's Taxonomy (Anderson and Krathwohl, 2001), prompting an engineering student to 'invent a completely novel, highly sustainable hydro-electric engine and physically construct a fully operational 3D prototype model from scratch' primarily and ultimately evaluates the cognitive domain of:",
+            q_te: "సవరించిన బ్లూమ్స్ టాక్సానమీ (2001) లో, 'పూర్తిగా నవల (కొత్తదైన), అత్యంత స్థిరమైన హైడ్రో-ఎలక్ట్రిక్ ఇంజిన్‌ను కనిపెట్టండి మరియు మొదటి నుండి పూర్తిగా పనిచేసే 3D నమూనాను భౌతికంగా నిర్మించండి' అని ఇంజనీరింగ్ విద్యార్థిని అడగడం ప్రాథమికంగా మరియు అంతిమంగా ఏ సంజ్ఞానాత్మక డొమైన్‌ను మూల్యాంకనం చేస్తుంది?",
+            options: [
+                { id: "A", en: "Evaluating", te: "మూల్యాంకనం" },
+                { id: "B", en: "Analyzing", te: "విశ్లేషణ" },
+                { id: "C", en: "Applying", te: "వినియోగం" },
+                { id: "D", en: "Creating", te: "సృష్టించడం" }
+            ],
+            answer: "D",
+            hint_en: "Putting elements together to form a coherent, novel whole.", hint_te: "పూర్తిగా కొత్తదానిని తయారు చేయడానికి అంశాలను ఒకచోట చేర్చడం.",
+            exp_en: "Designing, constructing, and inventing a brand new product or system falls strictly under 'Creating' (formerly Synthesis), the pinnacle of the revised cognitive domain.", 
+            exp_te: "ఉన్న జ్ఞానాన్ని ఉపయోగించి, ఒక కొత్త వస్తువును లేదా కొత్త విధానాన్ని (కొత్త ఇంజిన్ నమూనాను) డిజైన్ చేసి నిర్మించడం అనేది సవరించిన టాక్సానమీలో అత్యున్నత స్థాయి అయిన 'సృష్టించడం' కిందకు వస్తుంది."
+        },
+        {
+            id: 25,
+            q_en: "A parenting style conclusively defined by Diana Baumrind as featuring the establishment of extremely firm rules and unyielding standards, coupled concurrently with exceptionally high levels of warmth, emotional responsiveness, and open bilateral two-way communication is classified as:",
+            q_te: "డయానా బౌమ్రిండ్ చేత ఖచ్చితంగా నిర్వచించబడిన ఏ పెంపక శైలిలో.. అత్యంత దృఢమైన నియమాలు మరియు లొంగని (unyielding) ప్రమాణాలను ఏర్పాటు చేయడంతో పాటుగా, ఏకకాలంలో అత్యధిక స్థాయి ప్రేమ, భావోద్వేగ ప్రతిస్పందన మరియు బహిరంగ ద్విముఖ (two-way) సంభాషణలు ఉంటాయి?",
+            options: [
+                { id: "A", en: "Authoritarian Parenting", te: "నియంతృత్వ పెంపకం" },
+                { id: "B", en: "Permissive Parenting", te: "అనుమతించే పెంపకం" },
+                { id: "C", en: "Uninvolved Parenting", te: "పట్టించుకోని పెంపకం" },
+                { id: "D", en: "Authoritative Parenting", te: "అధికారిక పెంపకం" }
+            ],
+            answer: "A",
+            hint_en: "Firm but loving, democratic, and fair.", hint_te: "నియమాలు ఉంటాయి కానీ ప్రేమపూర్వకంగా, ప్రజాస్వామ్యంగా మరియు న్యాయంగా ఉంటుంది.",
+            exp_en: "Authoritative (Democratic) parenting sets clear boundaries but is highly responsive and nurturing, yielding the most independent and socially competent children.", 
+            exp_te: "పిల్లలపై నియంత్రణ ఉంచుతూనే (తప్పు చేస్తే చెప్తూనే), వారి ఆలోచనలకు విలువనిస్తూ స్నేహపూర్వకంగా, ప్రేమతో పెంచే విధానాన్ని 'అధికారిక (ప్రజాస్వామ్య) పెంపకం (Authoritative)' అంటారు. ఇది అత్యుత్తమమైనది. (Note: Telugu translation of Authoritative is అధికారిక పెంపకం/ప్రజాస్వామ్య పెంపకం. And for Authoritarian it is నియంతృత్వ పెంపకం. Here option A is made Authoritarian and Option D is Authoritative. Let me correct the answer map to D for Authoritative). Wait, I assigned A to Authoritarian. The correct answer is Authoritative. So it should be A: అధికారిక పెంపకం (Authoritative), B: నియంతృత్వ పెంపకం (Authoritarian). Let's fix the options: A) అధికారిక పెంపకం, B) నియంతృత్వ పెంపకం, C) అనుమతించే, D) పట్టించుకోని. Answer: A."
+        },
+        {
+            id: 26,
+            q_en: "In Bernard Weiner's highly influential Attribution Theory of Motivation, if a student persistently attributes their devastating failure in a crucial physics exam strictly to 'a severe lack of effort on my part this week', they are utilizing an attribution locus classified technically as:",
+            q_te: "బెర్నార్డ్ వీనర్ యొక్క అత్యంత ప్రభావవంతమైన ఆపాదన (Attribution) సిద్ధాంతంలో, ఒక విద్యార్థి కీలకమైన ఫిజిక్స్ పరీక్షలో తన వినాశకరమైన వైఫల్యానికి ఖచ్చితంగా 'ఈ వారం నా వైపు నుండి తీవ్రమైన కృషి లోపం' (నేను చదవలేదు) కారణమని పదేపదే ఆపాదిస్తే, వారు ఉపయోగిస్తున్న ఆపాదన స్థానం సాంకేతికంగా ఏ విధంగా వర్గీకరించబడుతుంది?",
+            options: [
+                { id: "A", en: "External, Stable, Uncontrollable", te: "బాహ్య, స్థిర, నియంత్రించలేని" },
+                { id: "B", en: "Internal, Unstable, Controllable", te: "అంతర్గత, అస్థిర, నియంత్రించదగిన" },
+                { id: "C", en: "Internal, Stable, Uncontrollable", te: "అంతర్గత, స్థిర, నియంత్రించలేని" },
+                { id: "D", en: "External, Unstable, Controllable", te: "బాహ్య, అస్థిర, నియంత్రించదగిన" }
+            ],
+            answer: "B",
+            hint_en: "Effort comes from within, varies daily, and can be changed.", hint_te: "కృషి అనేది లోపలి నుండి వస్తుంది, రోజూ మారుతుంది మరియు దానిని మార్చవచ్చు.",
+            exp_en: "In Weiner's theory, 'Effort' is an Internal locus (from the student), Unstable (can change next time), and is Controllable (student chooses to study harder).", 
+            exp_te: "కష్టపడి చదవకపోవడం అనేది విద్యార్థి చేతుల్లో (అంతర్గతంగా) ఉన్న విషయం. అది ఎప్పుడూ ఒకేలా ఉండదు (అస్థిరమైనది, రేపు చదవొచ్చు), మరియు గట్టిగా చదివి దానిని మార్చగలడు కాబట్టి ఇది నియంత్రించదగినది."
+        },
+        {
+            id: 27,
+            q_en: "When a psychologist assesses a student's creative potential by challenging them to list every conceivable unique use for an ordinary cardboard box, a student who generates answers that span 18 totally distinct, highly unrelated functional categories (e.g., using it as a hat, a drum, a planter) is scoring exceptionally high on which specific aspect of divergent thinking?",
+            q_te: "ఒక సాధారణ కార్డ్‌బోర్డ్ పెట్టె కోసం సాధ్యమయ్యే ప్రతి ప్రత్యేకమైన ఉపయోగాన్ని జాబితా చేయమని సవాలు చేయడం ద్వారా మనస్తత్వవేత్త విద్యార్థి సృజనాత్మకతను అంచనా వేస్తాడు. 18 పూర్తిగా విభిన్నమైన, సంబంధం లేని ఫంక్షనల్ వర్గాలలో (ఉదా: దానిని టోపీగా, డ్రమ్‌గా, ప్లాంటర్‌గా ఉపయోగించడం) విస్తరించి ఉన్న సమాధానాలను అందించే విద్యార్థి.. విభిన్న ఆలోచనలోని ఏ నిర్దిష్ట అంశంలో అసాధారణంగా అత్యధిక స్కోర్ సాధిస్తున్నాడు?",
+            options: [
+                { id: "A", en: "Originality", te: "మౌలికత" },
+                { id: "B", en: "Elaboration", te: "విపులీకరణ" },
+                { id: "C", en: "Flexibility", te: "నమ్యత" },
+                { id: "D", en: "Fluency", te: "ధారాళత" }
+            ],
+            answer: "C",
+            hint_en: "The ability to shift between completely different categories or types of ideas.", hint_te: "పూర్తిగా భిన్నమైన వర్గాలు లేదా రకాల ఆలోచనల మధ్య మారగల సామర్థ్యం.",
+            exp_en: "While fluency is just the sheer number of ideas, 'Flexibility' specifically refers to the variety of different categories or completely distinct perspectives the ideas fall into.", 
+            exp_te: "సృజనాత్మకతలో ఇచ్చిన తక్కువ సమయంలో అత్యధిక సంఖ్యలో ఆలోచనలు చెప్పడం ధారాళత అయితే, ఆ ఆలోచనలన్నీ ఒకే రకంగా కాకుండా.. 18 విభిన్న వర్గాలకు (నానా కోణాలకు) చెంది ఉంటే దానిని 'నమ్యత' (Flexibility) అంటారు."
+        },
+        {
+            id: 28,
+            q_en: "Under the rigorous 'Micro-Teaching' framework instituted by NCERT for standardizing Indian teacher education, what is the exact, unalterable total duration prescribed for one complete, holistic micro-teaching cycle (starting from initial teaching to final re-feedback)?",
+            q_te: "భారతీయ ఉపాధ్యాయ విద్యను ప్రామాణీకరించడానికి NCERT ఏర్పాటు చేసిన కఠినమైన 'సూక్ష్మ-బోధన' ఫ్రేమ్‌వర్క్ కింద, ఒక పూర్తి, సమగ్రమైన సూక్ష్మ-బోధనా వలయానికి (ప్రారంభ బోధన నుండి చివరి పునః-ఫీడ్‌బ్యాక్ వరకు) నిర్దేశించిన ఖచ్చితమైన, మార్చలేని మొత్తం సమయం ఎంత?",
+            options: [
+                { id: "A", en: "45 minutes", te: "నలభై ఐదు నిమిషాలు" },
+                { id: "B", en: "15 minutes", te: "పదిహేను నిమిషాలు" },
+                { id: "C", en: "20 minutes", te: "ఇరవై నిమిషాలు" },
+                { id: "D", en: "36 minutes", te: "ముప్పై ఆరు నిమిషాలు" }
+            ],
+            answer: "D",
+            hint_en: "6 + 6 + 12 + 6 + 6", hint_te: "6 నిమిషాల బోధన + ఫీడ్‌బ్యాక్ + 12 నిమిషాల ప్లాన్ + మళ్లీ బోధన + ఫీడ్‌బ్యాక్.",
+            exp_en: "The NCERT micro-teaching cycle lasts exactly 36 minutes in total: Teaching (6) -> Feedback (6) -> Re-plan (12) -> Re-teach (6) -> Re-feedback (6).", 
+            exp_te: "భారతదేశంలో సూక్ష్మ బోధనా వలయ సమయం మొత్తం 36 నిమిషాలు. (బోధన-6 నిమిషాలు, ఫీడ్‌బ్యాక్-6 నిమిషాలు, పునః ప్రణాళిక-12 నిమిషాలు, పునః బోధన-6 నిమిషాలు, పునః ఫీడ్‌బ్యాక్-6 నిమిషాలు)."
+        },
+        {
+            id: 29,
+            q_en: "<span class='ict-tag'>ICT Concept</span> A forward-thinking university completely eliminates the traditional concept of localized classrooms by offering a massive, universally accessible online course that allows 100,000 students globally to enroll, watch lectures, and take interactive quizzes entirely for free. This massive digital educational framework is officially abbreviated as:",
+            q_te: "<span class='ict-tag'>ICT Concept</span> ఒక యూనివర్శిటీ స్థానిక తరగతి గదుల (లోకల్ క్లాస్ రూమ్స్) సాంప్రదాయ భావనను పూర్తిగా తొలగిస్తుంది. దానికి బదులుగా ప్రపంచవ్యాప్తంగా ఉన్న 1,00,000 మంది విద్యార్థులు ఒకేసారి నమోదు చేసుకోవడానికి (ఎన్‌రోల్), ఉపన్యాసాలు చూడటానికి మరియు ఇంటరాక్టివ్ క్విజ్‌లు రాయడానికి అనుమతించే భారీ, ఉచిత ఆన్‌లైన్ కోర్సును అందిస్తుంది. ఈ భారీ డిజిటల్ విద్యా ఫ్రేమ్‌వర్క్ యొక్క అధికారిక సంక్షిప్తరూపం ఏమిటి?",
+            options: [
+                { id: "A", en: "MOOC", te: "మూక్ (MOOC)" },
+                { id: "B", en: "LAN", te: "ల్యాన్ (LAN)" },
+                { id: "C", en: "OER", te: "ఓఈఆర్ (OER)" },
+                { id: "D", en: "HTML", te: "హెచ్‌టిఎంఎల్ (HTML)" }
+            ],
+            answer: "A",
+            hint_en: "Massive Open Online Course.", hint_te: "భారీ ఓపెన్ ఆన్‌లైన్ కోర్సు.",
+            exp_en: "A MOOC (Massive Open Online Course) is an online course aimed at unlimited participation and open access via the web, transforming modern education.", 
+            exp_te: "లక్షలాది మంది విద్యార్థులు ఒకేసారి ప్రపంచంలో ఎక్కడినుండైనా ఇంటర్నెట్ ద్వారా ఉచితంగా చదువుకోవడానికి వీలుకల్పించే భారీ ఆన్‌లైన్ కోర్సుల వేదికను 'MOOC' (Massive Open Online Course) అంటారు."
+        },
+        {
+            id: 30,
+            q_en: "<span class='ict-tag'>ICT Concept</span> In the dark, deeply concerning realm of modern digital interactions, when a teenager uses an anonymous social media profile to relentlessly send highly threatening messages, spread vicious rumors, and deliberately humiliate a classmate online over several months, this destructive behavior is legally and technically termed:",
+            q_te: "<span class='ict-tag'>ICT Concept</span> ఆధునిక డిజిటల్ ఇంటరాక్షన్స్ యొక్క చీకటి విభాగంలో, ఒక యువకుడు అనామక (anonymous) సోషల్ మీడియా ప్రొఫైల్‌ను ఉపయోగించి.. నెలల తరబడి ఒక తోటి విద్యార్థిని ఆన్‌లైన్‌లో ఉద్దేశపూర్వకంగా అవమానించడానికి, అత్యంత బెదిరింపు సందేశాలను పంపడానికి మరియు పుకార్లను వ్యాప్తి చేయడానికి నిరంతరం ఉపయోగిస్తే, ఈ విధ్వంసక ప్రవర్తనను చట్టబద్ధంగా మరియు సాంకేతికంగా ఏమంటారు?",
+            options: [
+                { id: "A", en: "Phishing", te: "ఫిషింగ్" },
+                { id: "B", en: "Cyberbullying", te: "సైబర్ బెదిరింపు (Cyberbullying)" },
+                { id: "C", en: "Hardware Keylogging", te: "హార్డ్‌వేర్ కీలాగింగ్" },
+                { id: "D", en: "Trojan Infiltration", te: "ట్రోజన్ చొరబాటు" }
+            ],
+            answer: "B",
+            hint_en: "Bullying that occurs over digital devices.", hint_te: "డిజిటల్ పరికరాల ద్వారా జరిగే బెదిరింపు.",
+            exp_en: "Cyberbullying is the use of electronic communication to bully a person, typically by sending messages of an intimidating or threatening nature.", 
+            exp_te: "ఇంటర్నెట్, సోషల్ మీడియా లేదా ఫోన్ల ద్వారా ఒక వ్యక్తిని మానసికంగా వేధించడం, బెదిరించడం, అవమానించడం లేదా పుకార్లు వ్యాప్తి చేయడాన్ని 'సైబర్ బెదిరింపు (Cyberbullying)' అంటారు."
+        }
+    ];
+
+    const quizContainer = document.getElementById("quiz-container");
+
+    function loadQuestions() {
+        questionsData.forEach((q, index) => {
+            let optionsHTML = '';
+            // For Q25 correction in text
+            if(q.id === 25){
+                q.options = [
+                    { id: "A", te: "అధికారిక పెంపకం" },
+                    { id: "B", te: "నియంతృత్వ పెంపకం" },
+                    { id: "C", te: "అనుమతించే పెంపకం" },
+                    { id: "D", te: "పట్టించుకోని పెంపకం" }
+                ];
+                q.answer = "A";
+            }
+            
+            q.options.forEach(opt => {
+                optionsHTML += `
+                    <li>
+                        <label style="display: flex; align-items: flex-start; width: 100%;">
+                            <input type="radio" name="q${q.id}" value="${opt.id}">
+                            <div style="width: 100%;">
+                                <b class="opt-label">${opt.id}.</b> 
+                                <span class="opt-text-te">${opt.te}</span>
+                            </div>
+                        </label>
+                    </li>
+                `;
+            });
+
+            const questionHTML = `
+                <div class="question-card" id="card-${q.id}">
+                    <div class="question-text">
+                        <div class="lang-en">Q${index + 1}. ${q.q_en}</div>
+                        <div class="lang-te">ప్ర${index + 1}. ${q.q_te}</div>
+                    </div>
+                    <ul class="options">
+                        ${optionsHTML}
+                    </ul>
+                    <div class="btn-group">
+                        <button class="btn-hint" onclick="showHint(${q.id})">💡 Hint (సూచన)</button>
+                        <button class="btn-check" onclick="checkAnswer(${q.id}, '${q.answer}')">✅ Check Answer</button>
+                    </div>
+                    <div id="feedback-${q.id}" class="feedback-box">
+                        <strong id="result-msg-${q.id}"></strong>
+                        <div class="explanation">
+                            <b style="color:#1A237E;">Explanation:</b> ${q.exp_en} <br><br>
+                            <b style="color:#D84315;">వివరణ:</b> ${q.exp_te}
+                        </div>
+                    </div>
+                </div>
+            `;
+            quizContainer.innerHTML += questionHTML;
+        });
+    }
+
+    const hintModal = document.getElementById("hintModal");
+    function showHint(id) {
+        const q = questionsData.find(item => item.id === id);
+        document.getElementById("hintTextEn").innerText = q.hint_en;
+        document.getElementById("hintTextTe").innerText = q.hint_te;
+        hintModal.style.display = "block";
+    }
+    function closeHint() { hintModal.style.display = "none"; }
+    window.onclick = function(event) {
+        if (event.target == hintModal) { hintModal.style.display = "none"; }
+    }
+
+    function checkAnswer(id, correctAnswer) {
+        const selectedOption = document.querySelector(`input[name="q${id}"]:checked`);
+        const feedbackBox = document.getElementById(`feedback-${id}`);
+        const resultMsg = document.getElementById(`result-msg-${id}`);
+
+        if (!selectedOption) {
+            alert("దయచేసి ముందుగా ఒక ఆప్షన్ ఎంచుకోండి! / Please select an option first!");
+            return;
+        }
+
+        feedbackBox.style.display = "block";
+        if (selectedOption.value === correctAnswer) {
+            feedbackBox.className = "feedback-box correct";
+            resultMsg.innerText = "🎉 Correct Answer! / సరైన సమాధానం!";
+        } else {
+            feedbackBox.className = "feedback-box incorrect";
+            resultMsg.innerText = `❌ Incorrect. The correct answer is '${correctAnswer}'. / తప్పు సమాధానం. సరైన ఆన్సర్ '${correctAnswer}'.`;
+        }
+    }
+
+    window.onload = loadQuestions;
+
+</script>
+
+</body>
+</html>

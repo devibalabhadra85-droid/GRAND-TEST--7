@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>APTET 2026 GRAND TEST 7 | </title>
+<style>
+:root{--navy:#0d2b5e;--gold:#c8a84b;--sky:#e8f0fb;--green:#1a7a4a;--red:#b52020;--light:#f0f4fa;--border:#c5d0e0;--text:#1a1a2e;--orange:#d4600a;--purple:#5b2d8e;}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Segoe UI',Arial,sans-serif;background:var(--light);color:var(--text);font-size:15px;}
+header{background:linear-gradient(135deg,#061a3a,#0d2b5e,#1a4a8a);position:sticky;top:0;z-index:100;box-shadow:0 3px 12px rgba(0,0,0,0.4);}
+.hdr-top{display:flex;align-items:center;justify-content:space-between;padding:10px 16px 6px;}
+.hdr-brand{display:flex;align-items:center;gap:12px;}
+.logo-circle{width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,var(--gold),#e8c060);color:var(--navy);display:flex;align-items:center;justify-content:center;flex-direction:column;flex-shrink:0;}
+.logo-d{font-size:11px;font-weight:900;line-height:1;}.logo-n{font-size:20px;font-weight:900;line-height:1;}
+.hdr-org{font-size:10px;color:var(--gold);letter-spacing:1px;text-transform:uppercase;}
+.hdr-exam{font-size:14px;font-weight:800;color:#fff;}
+.hdr-sub{font-size:11px;color:#aac4ee;}
+.hdr-right{display:flex;flex-direction:column;align-items:flex-end;gap:5px;}
+.date-badge{background:linear-gradient(135deg,var(--gold),#e8c060);color:var(--navy);border-radius:8px;padding:3px 12px;font-size:12px;font-weight:800;}
+.hdr-widgets{display:flex;gap:8px;}
+.score-box,.timer-box{background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.2);border-radius:10px;padding:5px 12px;text-align:center;}
+.score-num{font-size:18px;font-weight:800;color:var(--gold);line-height:1.2;}
+.timer-num{font-size:18px;font-weight:800;font-family:monospace;color:#7fffb0;line-height:1.2;}
+.timer-num.warn{color:#ffcc00;animation:pulse 1s infinite;}
+.timer-num.over{color:#ff6b6b;animation:pulse 0.5s infinite;}
+@keyframes pulse{0%,100%{opacity:1;}50%{opacity:0.4;}}
+.score-lbl,.timer-lbl{font-size:9px;color:#aac4ee;}
+.timer-ctrl{display:flex;gap:4px;margin-top:3px;justify-content:center;}
+.tbtn{padding:3px 7px;border:none;border-radius:4px;font-size:10px;font-weight:700;cursor:pointer;}
+.tbtn-start{background:#2ecc71;color:#fff;}.tbtn-pause{background:#f39c12;color:#fff;}.tbtn-reset{background:#e74c3c;color:#fff;}
+.hdr-prog{height:4px;background:rgba(255,255,255,0.15);overflow:hidden;}
+.hdr-prog-fill{height:100%;background:linear-gradient(90deg,var(--gold),#7fffb0);width:0%;transition:width 0.4s;}
+.pat-bar{background:linear-gradient(90deg,#1a3a6e,#7a3a0a,#1a5a2e);color:#fff;padding:7px 16px;display:flex;gap:12px;flex-wrap:wrap;justify-content:center;align-items:center;font-size:12px;}
+.pat-n{font-size:16px;font-weight:800;color:var(--gold);}
+.filter-bar{background:#fff;border-bottom:2px solid var(--border);display:flex;overflow-x:auto;padding:0 12px;position:sticky;top:88px;z-index:90;}
+.filter-bar::-webkit-scrollbar{height:0;}
+.tab{flex-shrink:0;padding:9px 13px;border:none;background:none;font-size:12px;font-weight:600;color:#666;cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-2px;}
+.tab.active{color:var(--navy);border-bottom-color:var(--gold);}
+.print-bar{background:#fff;border-bottom:1px solid var(--border);display:flex;gap:10px;align-items:center;padding:8px 14px;flex-wrap:wrap;}
+.pbtn{padding:7px 14px;border:none;border-radius:7px;font-size:12px;font-weight:700;cursor:pointer;}
+.pbtn-s{background:#1155cc;color:#fff;}.pbtn-t{background:#1a7a4a;color:#fff;}
+.prog-wrap{padding:8px 14px 4px;}
+.prog-row{display:flex;justify-content:space-between;font-size:11px;color:#666;margin-bottom:3px;}
+.prog-bar{height:5px;background:var(--border);border-radius:3px;overflow:hidden;}
+.prog-fill{height:100%;background:linear-gradient(90deg,var(--navy),var(--gold));border-radius:3px;transition:width 0.4s;}
+.summary{display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:#fff;border:1px solid var(--border);border-radius:10px;margin:6px 12px 4px;padding:10px 14px;max-width:820px;margin-left:auto;margin-right:auto;}
+.sum-item{text-align:center;}.sum-num{font-size:20px;font-weight:800;color:var(--navy);}.sum-lbl{font-size:10px;color:#999;}
+.sum-div{width:1px;height:32px;background:var(--border);}
+.reset-btn{padding:7px 14px;border-radius:6px;border:none;background:#eee;color:#555;font-size:12px;font-weight:600;cursor:pointer;}
+.sec-label{display:flex;align-items:center;gap:8px;margin:18px 0 8px;padding:8px 14px;color:#fff;border-radius:10px;font-size:12.5px;font-weight:700;}
+.sec-badge{background:var(--gold);color:var(--navy);border-radius:5px;padding:2px 8px;font-size:11px;font-weight:800;}
+.meth-badge{background:rgba(255,255,255,0.2);color:#fff;border:1px solid rgba(255,255,255,0.4);border-radius:5px;padding:2px 8px;font-size:11px;font-weight:800;margin-left:4px;}
+.q-wrap{padding:0 12px 16px;max-width:820px;margin:0 auto;}
+.q-card{background:#fff;border:1.5px solid var(--border);border-radius:12px;margin-bottom:14px;overflow:hidden;}
+.q-card:hover{box-shadow:0 2px 8px rgba(0,0,0,0.07);}
+.q-card.correct{border-color:var(--green);}.q-card.wrong{border-color:var(--red);}
+.q-card.methodology{border-left:4px solid var(--purple);}
+.diff-badge{display:inline-block;font-size:10px;font-weight:700;padding:2px 8px;border-radius:10px;margin-left:6px;vertical-align:middle;}
+.diff-hard{background:#fde8e8;color:#b52020;}.diff-med{background:#fff3cd;color:#856404;}
+.type-meth{background:#ede7f6;color:var(--purple);}
+.q-head{padding:12px 14px 10px;display:flex;gap:10px;align-items:flex-start;}
+.q-num{flex-shrink:0;width:28px;height:28px;border-radius:50%;background:var(--sky);color:var(--navy);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;}
+.q-num.mn{background:#ede7f6;color:var(--purple);}
+.q-body{flex:1;}.q-en{font-size:14px;font-weight:700;color:#1155cc;line-height:1.6;margin-bottom:5px;}
+.q-te{font-size:13.5px;font-weight:600;color:var(--orange);line-height:1.6;}
+.opts{padding:0 12px 10px 50px;}
+.opt{display:block;width:100%;text-align:left;padding:9px 12px;margin-bottom:7px;border:1.5px solid var(--border);border-radius:8px;background:#fff;cursor:pointer;transition:all 0.15s;}
+.opt:hover:not(:disabled){background:var(--sky);border-color:#4a7fc1;}
+.opt-en{font-size:13px;font-weight:600;color:#1a1a2e;}.opt-te{font-size:12.5px;color:var(--orange);margin-top:2px;}
+.opt.sel-correct{background:#d4f4e2;border-color:var(--green);}.opt.sel-correct .opt-en{color:var(--green);}
+.opt.sel-wrong{background:#fde8e8;border-color:var(--red);}.opt.sel-wrong .opt-en{color:var(--red);}
+.opt.show-correct{background:#d4f4e2;border-color:var(--green);}.opt:disabled{cursor:default;}
+.hint-box,.ans-box{display:none;margin:0 12px 8px 50px;border-radius:8px;padding:9px 13px;font-size:12.5px;line-height:1.7;}
+.hint-box{background:#fffbea;border:1px solid #f0d060;color:#6b5000;}
+.ans-box{background:#eaf7ef;border:1px solid #8ecfaa;color:#1a5c33;}
+.hint-box.on,.ans-box.on{display:block;}
+.q-btns{display:flex;gap:10px;padding:0 12px 12px 50px;}
+.btn-hint{flex:1;padding:9px;border:none;border-radius:8px;background:linear-gradient(135deg,#f5a623,#e8940f);color:#fff;font-size:13px;font-weight:700;cursor:pointer;}
+.btn-check{flex:1;padding:9px;border:none;border-radius:8px;background:linear-gradient(135deg,#2ecc71,#27ae60);color:#fff;font-size:13px;font-weight:700;cursor:pointer;}
+.btn-hint.active,.btn-check.active{background:#888;}
+footer{background:linear-gradient(135deg,#061a3a,#0d2b5e);color:#aac4ee;text-align:center;padding:16px;font-size:12px;line-height:2;margin-top:10px;}
+footer strong{color:var(--gold);font-size:13px;}
+.print-header{display:none;}
+@media print{header,.filter-bar,.print-bar,.prog-wrap,.summary,.q-btns,.hint-box,.timer-ctrl,.pat-bar{display:none!important;}body{background:#fff;font-size:12pt;}.q-card{border:1px solid #ccc;margin-bottom:10px;page-break-inside:avoid;}.q-card.methodology{border-left:4px solid #5b2d8e!important;-webkit-print-color-adjust:exact;print-color-adjust:exact;}.q-card.correct,.q-card.wrong{border-color:#ccc!important;}.opt{border:1px solid #ccc;padding:5px 8px;margin-bottom:4px;}.opt-en{color:#000!important;}.opt-te{color:#444!important;}.q-en{color:#000!important;}.q-te{color:#555!important;}.sec-label{-webkit-print-color-adjust:exact;print-color-adjust:exact;}.print-header{display:block!important;text-align:center;margin-bottom:16px;border-bottom:2px solid #333;padding-bottom:10px;}.ans-box{display:none!important;}}
+@media print{.print-mode-teacher .opt.show-correct{background:#d4f4e2!important;border-color:#1a7a4a!important;-webkit-print-color-adjust:exact;print-color-adjust:exact;}.print-mode-teacher .opt.show-correct .opt-en{color:#1a5c33!important;}.print-mode-teacher .ans-box{display:block!important;background:#eaf7ef!important;-webkit-print-color-adjust:exact;print-color-adjust:exact;}}
+@media(max-width:500px){.opts,.q-btns,.hint-box,.ans-box{padding-left:12px;}}
+.home-button {
+    display: inline-block;
+    background: linear-gradient(135deg, #0d2b5e, #061a3a);
+    color: white;
+    padding: 8px 18px;
+    border-radius: 25px;
+    text-decoration: none;
+    font-weight: 700;
+    transition: 0.3s;
+    font-size: 14px;
+    letter-spacing: 0.5px;
+    box-shadow: 0 4px 12px rgba(13, 43, 94, 0.25);
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    float: right;
+}
+.home-button:hover {
+    background: linear-gradient(135deg, #061a3a, #030d1e);
+    transform: translateY(-3px);
+    box-shadow: 0 6px 18px rgba(13, 43, 94, 0.35);
+    border: 2px solid rgba(255, 255, 255, 0.5);
+}
+</style>
+</head>
+<body id="mainBody">
+<div class="print-header" id="printHeader">
+  <h2 id="printTitle">APTET 2026 GRAND TEST 7 </h2>
+  <p>sureshmathsmaterial | Mathematics &middot; Physical Science &middot; Biological Science</p>
+  <p style="font-size:10pt;" id="printMeta"></p>
+</div>
+<header>
+  <div class="hdr-top">
+    <div class="hdr-brand">
+      <div class="logo-circle"><span class="logo-d">SMM</span><span class="logo-n"></span></div>
+      <div>
+        <div class="hdr-org">&#127963; sureshmathsmaterial | APTET 2026</div>
+        <div class="hdr-exam">Paper II(A) &ndash; GRAND TEST 7 <span style="font-size:11px;background:rgba(46,204,113,0.25);padding:2px 7px;border-radius:4px;color:#7fffb0;">&#9878; 60:40 Balance</span></div>
+        <div class="hdr-sub">Maths &middot; Physical Science &middot; Biological Science</div>
+      </div>
+    </div>
+    <div class="hdr-right">
+      <!-- <div class="date-badge">&#128197; 04 &ndash; 07 &ndash; 2026</div> -->
+      <a href="index.html" class="home-button">🏠 Back to Home</a>
+      <div class="hdr-widgets">
+        <div class="timer-box">
+          <div class="timer-num" id="timerDsp">00:00</div>
+          <div class="timer-lbl">TIMER</div>
+          <div class="timer-ctrl">
+            <button class="tbtn tbtn-start" id="btnStart" onclick="startTimer()">&#9654;</button>
+            <button class="tbtn tbtn-pause" id="btnPause" onclick="pauseTimer()" style="display:none">&#9646;&#9646;</button>
+            <button class="tbtn tbtn-reset" onclick="resetTimer()">&#8634;</button>
+          </div>
+        </div>
+        <div class="score-box">
+          <div class="score-num" id="scoreDsp">0/60</div>
+          <div class="score-lbl">SCORE</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="hdr-prog"><div class="hdr-prog-fill" id="hdrFill"></div></div>
+</header>
+<div class="pat-bar">
+  <span><span class="pat-n">16+4</span>&nbsp;<small>గణితం</small></span>|
+  <span><span class="pat-n">16+4</span>&nbsp;<small>భౌతికం</small></span>|
+  <span><span class="pat-n">16+4</span>&nbsp;<small>జీవం</small></span>|
+  <span><span class="pat-n" style="font-size:20px;">60</span>&nbsp;<small>Total</small></span>|
+  <span style="color:#ffcc88;font-weight:700;">&#9733;&#9733; Hard 36 | &#9733; Medium 24</span>
+</div>
+<div class="filter-bar">
+  <button class="tab active" onclick="filter('all')">అన్నీ (60)</button>
+  <button class="tab" onclick="filter('maths')">గణితం (20)</button>
+  <button class="tab" onclick="filter('physics')">భౌతికం (20)</button>
+  <button class="tab" onclick="filter('biology')">జీవం (20)</button>
+  <button class="tab" onclick="filter('meth')">&#128218; Methodology (12)</button>
+  <button class="tab" onclick="filter('hard')">&#9733;&#9733; Hard (36)</button>
+</div>
+<div class="print-bar">
+  <span>&#128424; Print:</span>
+  <button class="pbtn pbtn-s" onclick="printMode('student')">Student Copy</button>
+  <button class="pbtn pbtn-t" onclick="printMode('teacher')">Teacher Copy (With Answers)</button>
+</div>
+<div class="prog-wrap">
+  <div class="prog-row"><span id="progTxt">0 / 60 answered</span><span id="progPct">0%</span></div>
+  <div class="prog-bar"><div class="prog-fill" id="progFill" style="width:0%"></div></div>
+</div>
+<div class="summary">
+  <div class="sum-item"><div class="sum-num" id="sAns">0</div><div class="sum-lbl">Answered</div></div>
+  <div class="sum-div"></div>
+  <div class="sum-item"><div class="sum-num" style="color:var(--green)" id="sCorr">0</div><div class="sum-lbl">Correct</div></div>
+  <div class="sum-div"></div>
+  <div class="sum-item"><div class="sum-num" style="color:var(--red)" id="sWrong">0</div><div class="sum-lbl">Wrong</div></div>
+  <div class="sum-div"></div>
+  <div class="sum-item"><div class="sum-num" style="color:#999" id="sPend">60</div><div class="sum-lbl">Pending</div></div>
+  <div class="sum-div"></div>
+  <button class="reset-btn" onclick="resetAll()">&#128260; Reset</button>
+</div>
+<div class="q-wrap" id="qWrap"></div>
+<footer><strong>Prepared by:K. Muneeswara Reddy</strong><div style="font-size:11px;color:rgba(170,196,238,0.6);margin-top:2px;">sureshmathsmaterial </div></footer>
+<script>
+var timerSec=0,timerInterval=null,timerRunning=false;
+function startTimer(){if(timerRunning)return;timerRunning=true;document.getElementById('btnStart').style.display='none';document.getElementById('btnPause').style.display='inline-block';timerInterval=setInterval(function(){timerSec++;updateTimerDisplay();},1000);}
+function pauseTimer(){clearInterval(timerInterval);timerRunning=false;document.getElementById('btnStart').style.display='inline-block';document.getElementById('btnPause').style.display='none';}
+function resetTimer(){clearInterval(timerInterval);timerRunning=false;timerSec=0;updateTimerDisplay();document.getElementById('btnStart').style.display='inline-block';document.getElementById('btnPause').style.display='none';}
+function updateTimerDisplay(){var m=Math.floor(timerSec/60),s=timerSec%60;var d=document.getElementById('timerDsp');d.textContent=(m<10?'0':'')+m+':'+(s<10?'0':'')+s;d.className='timer-num';if(timerSec>=3300)d.classList.add('warn');if(timerSec>=3600){d.classList.add('over');d.classList.remove('warn');pauseTimer();alert('60 నిమిషాలు పూర్తయ్యాయి!');}}
+function printMode(mode){var body=document.getElementById('mainBody');body.classList.remove('print-mode-student','print-mode-teacher');body.classList.add('print-mode-'+mode);var t=document.getElementById('printTitle'),m=document.getElementById('printMeta');if(mode==='student'){t.textContent='APTET 2026 Day 25 | 04-07-2026 Student Copy';m.textContent='Name: ________________________  Score: _____ / 60';}else{t.textContent='APTET 2026 Day 25 | 04-07-2026 Teacher Answer Key';m.textContent='K. Muneeswara Reddy | SA (Maths) | ZPHS Gundeligunta';document.querySelectorAll('.q-card').forEach(function(card,i){card.querySelectorAll('.opt').forEach(function(o){o.classList.remove('show-correct');});var opts=card.querySelectorAll('.opt');if(Q[i]&&opts[Q[i].ans])opts[Q[i].ans].classList.add('show-correct');var ab=card.querySelector('.ans-box');if(ab)ab.classList.add('on');});}document.getElementById('printHeader').style.display='block';setTimeout(function(){window.print();setTimeout(function(){body.classList.remove('print-mode-student','print-mode-teacher');document.getElementById('printHeader').style.display='none';buildQ();},1000);},300);}
+var Q=[
+{"sec":"maths","secEn":"Mathematics - Content (16 Marks)","secTe":"గణితం - విషయాంశం","diff":"hard","type":"content","en":"1. Roots &alpha;, &beta; of a quadratic have &alpha;+&beta;=6, &alpha;&beta;=8. Find (&alpha;&minus;&beta;).","te":"1. వర్గ సమీకరణ మూలాలు &alpha;+&beta;=6, &alpha;&beta;=8. (&alpha;&minus;&beta;) విలువ?","opts":[{"en":"A. 1","te":"1"},{"en":"B. 2","te":"2"},{"en":"C. 3","te":"3"},{"en":"D. 4","te":"4"}],"ans":1,"hint":"(&alpha;&minus;&beta;)&sup2;=(&alpha;+&beta;)&sup2;&minus;4&alpha;&beta;=36&minus;32=4; &alpha;&minus;&beta;=2","exp":"&alpha;&minus;&beta;=2. &check; సమాధానం B"},
+{"sec":"maths","secEn":null,"secTe":null,"diff":"hard","type":"content","en":"2. An article sold at &pound;1500 gives 25% profit. Find cost price.","te":"2. &pound;1500 కు అమ్మితే 25% లాభం వచ్చింది. కొనుగోలు ధర?","opts":[{"en":"A. &pound;1000","te":"&pound;1000"},{"en":"B. &pound;1100","te":"&pound;1100"},{"en":"C. &pound;1200","te":"&pound;1200"},{"en":"D. &pound;1250","te":"&pound;1250"}],"ans":2,"hint":"CP=1500/1.25=1200","exp":"CP=&pound;1200. &check; సమాధానం C"},
+{"sec":"maths","secEn":null,"secTe":null,"diff":"hard","type":"content","en":"3. If sinA=4/5, find sin2A (use sin2A=2sinAcosA).","te":"3. sinA=4/5 అయిన sin2A విలువ (sin2A=2sinAcosA)?","opts":[{"en":"A. 8/25","te":"8/25"},{"en":"B. 16/25","te":"16/25"},{"en":"C. 24/25","te":"24/25"},{"en":"D. 32/25","te":"32/25"}],"ans":2,"hint":"cosA=3/5; sin2A=2(4/5)(3/5)=24/25","exp":"sin2A=24/25. &check; సమాధానం C"},
+{"sec":"maths","secEn":null,"secTe":null,"diff":"hard","type":"content","en":"4. Total surface area of cuboid: l=10 cm, b=8 cm, h=6 cm.","te":"4. l=10, b=8, h=6 సెం. దీర్ఘఘనం మొత్తం ఉపరితల వైశాల్యం?","opts":[{"en":"A. 296 cm&sup2;","te":"296 cm&sup2;"},{"en":"B. 336 cm&sup2;","te":"336 cm&sup2;"},{"en":"C. 376 cm&sup2;","te":"376 cm&sup2;"},{"en":"D. 416 cm&sup2;","te":"416 cm&sup2;"}],"ans":2,"hint":"TSA=2(lb+bh+lh)=2(80+48+60)=2&times;188=376","exp":"TSA=376 cm&sup2;. &check; సమాధానం C"},
+{"sec":"maths","secEn":null,"secTe":null,"diff":"hard","type":"content","en":"5. Three numbers in GP have product 216. Find the middle number.","te":"5. GP లో మూడు సంఖ్యల లబ్ధం 216. మధ్య సంఖ్య?","opts":[{"en":"A. 4","te":"4"},{"en":"B. 5","te":"5"},{"en":"C. 6","te":"6"},{"en":"D. 8","te":"8"}],"ans":2,"hint":"If numbers are a/r, a, ar; product=a&sup3;=216; a=6","exp":"Middle term=6. &check; సమాధానం C"},
+{"sec":"maths","secEn":null,"secTe":null,"diff":"hard","type":"content","en":"6. Bag: 4 red, 6 blue balls. Two drawn without replacement. P(both blue)?","te":"6. సంచిలో 4 ఎరుపు, 6 నీలం గోళాలు. రెండు వరుసగా తీస్తే P(రెండూ నీలం)?","opts":[{"en":"A. 1/3","te":"1/3"},{"en":"B. 2/5","te":"2/5"},{"en":"C. 3/10","te":"3/10"},{"en":"D. 9/25","te":"9/25"}],"ans":0,"hint":"P=(6/10)&times;(5/9)=30/90=1/3","exp":"P=1/3. &check; సమాధానం A"},
+{"sec":"maths","secEn":null,"secTe":null,"diff":"hard","type":"content","en":"7. Solve: 2x+3y=13, 4x&minus;y=5. Find x and y.","te":"7. 2x+3y=13, 4x&minus;y=5 పరిష్కరించండి.","opts":[{"en":"A. x=1, y=3","te":"x=1, y=3"},{"en":"B. x=2, y=3","te":"x=2, y=3"},{"en":"C. x=3, y=2","te":"x=3, y=2"},{"en":"D. x=4, y=1","te":"x=4, y=1"}],"ans":1,"hint":"From 4x&minus;y=5: y=4x&minus;5; 2x+3(4x&minus;5)=13; 14x=28; x=2, y=3","exp":"x=2, y=3. &check; సమాధానం B"},
+{"sec":"maths","secEn":null,"secTe":null,"diff":"hard","type":"content","en":"8. A starts a job and completes 3/5 of it in 6 days. How many more days to finish the rest at the same rate?","te":"8. A ఒక పనిలో 3/5 ని 6 రోజులలో చేశాడు. మిగిలిన పని చేయడానికి అదే రేటున ఎన్ని రోజులు?","opts":[{"en":"A. 2 days","te":"2 రోజులు"},{"en":"B. 3 days","te":"3 రోజులు"},{"en":"C. 4 days","te":"4 రోజులు"},{"en":"D. 5 days","te":"5 రోజులు"}],"ans":2,"hint":"Rate=3/5&divide;6=1/10 per day; Remaining=2/5; Days=(2/5)&times;10=4","exp":"4 more days. &check; సమాధానం C"},
+{"sec":"maths","secEn":null,"secTe":null,"diff":"hard","type":"content","en":"9. Area of right triangle with legs 6 cm and 8 cm (hypotenuse 10 cm).","te":"9. లంబ త్రిభుజం లంబ భుజాలు 6 సెం. మరియు 8 సెం. వైశాల్యం?","opts":[{"en":"A. 18 cm&sup2;","te":"18 cm&sup2;"},{"en":"B. 20 cm&sup2;","te":"20 cm&sup2;"},{"en":"C. 24 cm&sup2;","te":"24 cm&sup2;"},{"en":"D. 30 cm&sup2;","te":"30 cm&sup2;"}],"ans":2,"hint":"Area=&frac12;&times;6&times;8=24","exp":"Area=24 cm&sup2;. &check; సమాధానం C"},
+{"sec":"maths","secEn":null,"secTe":null,"diff":"hard","type":"content","en":"10. S&sub;n;=2n&sup2;+3n for an AP. Find the 5th term a&sub;5;.","te":"10. AP మొత్తం S&sub;n;=2n&sup2;+3n. 5వ పదం a&sub;5;?","opts":[{"en":"A. 17","te":"17"},{"en":"B. 19","te":"19"},{"en":"C. 21","te":"21"},{"en":"D. 23","te":"23"}],"ans":2,"hint":"a&sub;n;=S&sub;n;&minus;S&sub;n&minus;1;=2n&sup2;+3n&minus;[2(n&minus;1)&sup2;+3(n&minus;1)]=4n+1; a&sub;5;=21","exp":"a&sub;5;=21. &check; సమాధానం C"},
+{"sec":"maths","secEn":null,"secTe":null,"diff":"hard","type":"content","en":"11. CI on &pound;5000 at 10% p.a. for 3 years.","te":"11. &pound;5000 పై 10% వడ్డీ 3 సంవత్సరాల చక్రవడ్డీ?","opts":[{"en":"A. &pound;1500","te":"&pound;1500"},{"en":"B. &pound;1550","te":"&pound;1550"},{"en":"C. &pound;1655","te":"&pound;1655"},{"en":"D. &pound;1680","te":"&pound;1680"}],"ans":2,"hint":"A=5000(1.1)&sup3;=6655; CI=1655","exp":"CI=&pound;1655. &check; సమాధానం C"},
+{"sec":"maths","secEn":null,"secTe":null,"diff":"hard","type":"content","en":"12. Distance from (0,0) to line 5x+12y&minus;26=0?","te":"12. మూలబిందువు నుండి 5x+12y&minus;26=0 రేఖకు దూరం?","opts":[{"en":"A. 1","te":"1"},{"en":"B. 2","te":"2"},{"en":"C. 3","te":"3"},{"en":"D. 4","te":"4"}],"ans":1,"hint":"d=|5(0)+12(0)&minus;26|/&radic;(25+144)=26/13=2","exp":"Distance=2. &check; సమాధానం B"},
+{"sec":"maths","secEn":null,"secTe":null,"diff":"med","type":"content","en":"13. Express 0.363636... as a fraction.","te":"13. 0.363636... ని భిన్నంగా రాయండి.","opts":[{"en":"A. 4/11","te":"4/11"},{"en":"B. 3/8","te":"3/8"},{"en":"C. 4/9","te":"4/9"},{"en":"D. 4/10","te":"4/10"}],"ans":0,"hint":"Let x=0.363636...; 100x=36.3636...; 99x=36; x=36/99=4/11","exp":"0.36̄=4/11. &check; సమాధానం A"},
+{"sec":"maths","secEn":null,"secTe":null,"diff":"med","type":"content","en":"14. Volume of a cube whose total surface area is 150 cm&sup2;.","te":"14. మొత్తం ఉపరితల వైశాల్యం 150 cm&sup2; కలిగిన ఘనం యొక్క ఘనపరిమాణం?","opts":[{"en":"A. 100 cm&sup3;","te":"100 cm&sup3;"},{"en":"B. 125 cm&sup3;","te":"125 cm&sup3;"},{"en":"C. 216 cm&sup3;","te":"216 cm&sup3;"},{"en":"D. 64 cm&sup3;","te":"64 cm&sup3;"}],"ans":1,"hint":"6a&sup2;=150; a&sup2;=25; a=5; Volume=125","exp":"Volume=5&sup3;=125 cm&sup3;. &check; సమాధానం B"},
+{"sec":"maths","secEn":null,"secTe":null,"diff":"med","type":"content","en":"15. If the probability of an event is 3/7, probability of its complement?","te":"15. ఒక సంఘటన సంభావ్యత 3/7 అయిన పూరక సంభావ్యత?","opts":[{"en":"A. 3/7","te":"3/7"},{"en":"B. 4/7","te":"4/7"},{"en":"C. 7/3","te":"7/3"},{"en":"D. 1/7","te":"1/7"}],"ans":1,"hint":"P(A')+P(A)=1; P(A')=1&minus;3/7=4/7","exp":"P(A')=4/7. &check; సమాధానం B"},
+{"sec":"maths","secEn":null,"secTe":null,"diff":"med","type":"content","en":"16. The value of (a+b)&sup3; when a=1, b=&minus;1 is:","te":"16. a=1, b=&minus;1 అయిన (a+b)&sup3; విలువ?","opts":[{"en":"A. &minus;2","te":"&minus;2"},{"en":"B. 0","te":"0"},{"en":"C. 2","te":"2"},{"en":"D. 8","te":"8"}],"ans":1,"hint":"a+b=1&minus;1=0; 0&sup3;=0","exp":"(1&minus;1)&sup3;=0. &check; సమాధానం B"},
+{"sec":"maths","secEn":"Mathematics - Methodology (4 Marks)","secTe":"గణితం - బోధనా పద్ధతి","diff":"med","type":"meth","en":"17. 'NCF 2005' vision for Mathematics education states that the main goal is:","te":"17. 'NCF 2005' గణిత విద్య దృష్టి ప్రకారం ప్రధాన లక్ష్యం?","opts":[{"en":"A. Every student scores 100 in exam","te":"ప్రతి విద్యార్థి పరీక్షలో 100 సాధించడం"},{"en":"B. 'Mathematisation of the child's thought processes' — developing mathematical thinking, not just procedures","te":"'శిశువు ఆలోచన ప్రక్రియల గాంభీర్యీకరణ' — కేవలం విధానాలు కాక గాంభీర్య ఆలోచన అభివృద్ధి"},{"en":"C. Teaching all formulas by Class 8","te":"8వ తరగతి నాటికి అన్ని సూత్రాలు బోధించడం"},{"en":"D. Preparing students for engineering","te":"విద్యార్థులను ఇంజనీరింగ్‌కు సన్నద్ధం చేయడం"}],"ans":1,"hint":"NCF 2005: higher goal=mathematisation; narrow goal=literacy; curriculum must enable thinking not just computation","exp":"NCF 2005: mathematisation of child's thought processes. సమాధానం B"},
+{"sec":"maths","secEn":null,"secTe":null,"diff":"med","type":"meth","en":"18. 'Concrete-Pictorial-Abstract' (CPA) approach (Bruner) for fractions: what is the CONCRETE stage?","te":"18. భిన్నాలకు Bruner CPA విధానంలో 'కాంక్రీట్' దశ ఏమిటి?","opts":[{"en":"A. Writing fraction notation (1/2)","te":"భిన్న సంకేతం రాయడం (1/2)"},{"en":"B. Using physical objects: folding paper, cutting fruit, fraction circles to experience the concept","te":"భౌతిక వస్తువులు వాడటం: కాగితం మడవడం, పండు కత్తిరించడం, fraction circles తో భావన అనుభవించడం"},{"en":"C. Drawing circles divided into parts","te":"విభాగాలుగా చేసిన వృత్తాలు గీయడం"},{"en":"D. Solving fraction problems in notebook","te":"నోట్‌బుక్‌లో భిన్న సమస్యలు చేయడం"}],"ans":1,"hint":"CPA concrete=enactive; physical manipulation; folding paper, rods, fraction tiles","exp":"Concrete stage: physical manipulation (folding, cutting, fraction tiles). సమాధానం B"},
+{"sec":"maths","secEn":null,"secTe":null,"diff":"med","type":"meth","en":"19. 'Assessment for learning' (AfL) in Mathematics class: which strategy is BEST?","te":"19. గణిత తరగతిలో 'అభ్యాసం కోసం మూల్యాంకనం' (AfL) లో ఉత్తమ వ్యూహం?","opts":[{"en":"A. End-of-year mark list","te":"సంవత్సరాంత మార్కుల జాబితా"},{"en":"B. Questioning, observation, feedback and self-assessment DURING learning to adjust teaching","te":"అభ్యాసం సమయంలో ప్రశ్నలు, పరిశీలన, అభిప్రాయం మరియు స్వ-మూల్యాంకనం బోధన సర్దుబాటు చేయడానికి"},{"en":"C. Standardised test only","te":"ప్రామాణీకరించిన పరీక్ష మాత్రమే"},{"en":"D. Grading system","te":"గ్రేడింగ్ వ్యవస్థ"}],"ans":1,"hint":"AfL (Dylan Wiliam): 5 strategies: clarify intentions, elicit evidence, feedback, self/peer assess, adapt teaching","exp":"AfL: questioning, feedback, self-assessment DURING learning to adjust teaching. సమాధానం B"},
+{"sec":"maths","secEn":null,"secTe":null,"diff":"med","type":"meth","en":"20. 'Summative assessment' in Mathematics is BEST described as assessment that:","te":"20. గణితంలో 'సంకలన మూల్యాంకనం' అత్యంత సరిగా వివరించే అంశం?","opts":[{"en":"A. Happens every day","te":"ప్రతి రోజూ జరుగుతుంది"},{"en":"B. Evaluates and certifies student achievement at the END of a unit, term or year","te":"యూనిట్, పదం లేదా సంవత్సరం చివరలో విద్యార్థి సాధన మూల్యాంకిస్తుంది మరియు ధృవీకరిస్తుంది"},{"en":"C. Provides daily feedback to students","te":"విద్యార్థులకు రోజువారీ అభిప్రాయం"},{"en":"D. Helps plan tomorrow's lesson","te":"రేపటి పాఠం ప్రణాళిక సహాయపడుతుంది"}],"ans":1,"hint":"Summative: 'assessment OF learning'; grades, ranks, certificates; terminal; vs formative='assessment FOR learning'","exp":"Summative: evaluates/certifies achievement at end of period. సమాధానం B"},
+{"sec":"physics","secEn":"Physical Science - Content (16 Marks)","secTe":"భౌతిక శాస్త్రం - విషయాంశం","diff":"hard","type":"content","en":"21. Pressure exerted by force 1000 N on area 0.05 m&sup2;?","te":"21. 0.05 m&sup2; వైశాల్యంపై 1000 N బలం పీడనం?","opts":[{"en":"A. 5000 Pa","te":"5000 Pa"},{"en":"B. 10000 Pa","te":"10000 Pa"},{"en":"C. 20000 Pa","te":"20000 Pa"},{"en":"D. 50000 Pa","te":"50000 Pa"}],"ans":2,"hint":"P=F/A=1000/0.05=20000 Pa","exp":"P=20000 Pa. &check; సమాధానం C"},
+{"sec":"physics","secEn":null,"secTe":null,"diff":"hard","type":"content","en":"22. 'Newton&apos;s Second Law': F=ma. A 4 kg object has net force 20 N. Acceleration?","te":"22. న్యూటన్ 2వ నియమం F=ma. 4 కి.గ్రా. వస్తువుపై 20 N నెట్ బలం. త్వరణం?","opts":[{"en":"A. 4 m/s&sup2;","te":"4 m/s&sup2;"},{"en":"B. 5 m/s&sup2;","te":"5 m/s&sup2;"},{"en":"C. 8 m/s&sup2;","te":"8 m/s&sup2;"},{"en":"D. 10 m/s&sup2;","te":"10 m/s&sup2;"}],"ans":1,"hint":"a=F/m=20/4=5 m/s&sup2;","exp":"a=5 m/s&sup2;. &check; సమాధానం B"},
+{"sec":"physics","secEn":null,"secTe":null,"diff":"hard","type":"content","en":"23. 'Ohm&apos;s law' for a resistor: V=12V, R=3&Omega;. Power dissipated P=?","te":"23. ఓమ్ నియమం V=12V, R=3&Omega;. P=?","opts":[{"en":"A. 4 W","te":"4 W"},{"en":"B. 24 W","te":"24 W"},{"en":"C. 36 W","te":"36 W"},{"en":"D. 48 W","te":"48 W"}],"ans":3,"hint":"P=V&sup2;/R=144/3=48 W (or I=4A; P=I&sup2;R=16&times;3=48 W)","exp":"P=48 W. &check; సమాధానం D"},
+{"sec":"physics","secEn":null,"secTe":null,"diff":"hard","type":"content","en":"24. 'Coulomb&apos;s Law': F=kq&sub;1;q&sub;2;/r&sup2;. If distance doubles, force becomes:","te":"24. 'కూలంబ్ నియమం': దూరం రెట్టింపైతే బలం?","opts":[{"en":"A. 4 times","te":"4 రెట్లు"},{"en":"B. 2 times","te":"2 రెట్లు"},{"en":"C. 1/2 times","te":"1/2 రెట్లు"},{"en":"D. 1/4 times","te":"1/4 రెట్లు"}],"ans":3,"hint":"F&propto;1/r&sup2;; r&rarr;2r; F&rarr;F/4","exp":"Force becomes 1/4. &check; సమాధానం D"},
+{"sec":"physics","secEn":null,"secTe":null,"diff":"hard","type":"content","en":"25. Speed of sound in air=340 m/s. Wavelength &lambda;=0.68 m. Frequency?","te":"25. గాలిలో శబ్ద వేగం 340 m/s. &lambda;=0.68 m. పౌనఃపున్యం?","opts":[{"en":"A. 200 Hz","te":"200 Hz"},{"en":"B. 300 Hz","te":"300 Hz"},{"en":"C. 400 Hz","te":"400 Hz"},{"en":"D. 500 Hz","te":"500 Hz"}],"ans":3,"hint":"f=v/&lambda;=340/0.68=500 Hz","exp":"f=500 Hz. &check; సమాధానం D"},
+{"sec":"physics","secEn":null,"secTe":null,"diff":"hard","type":"content","en":"26. In the reaction: C + O&sub;2; &rarr; CO&sub;2;, carbon is:","te":"26. C + O&sub;2; &rarr; CO&sub;2; చర్యలో కార్బన్?","opts":[{"en":"A. Reduced","te":"తగ్గింపు పొందింది"},{"en":"B. Oxidised (loses electrons; oxidation state 0 &rarr; +4)","te":"ఆక్సీకరణం పొందింది (ఎలక్ట్రాన్లు కోల్పోయింది; ఆక్సీకరణ స్థితి 0 &rarr; +4)"},{"en":"C. Neither","te":"ఏదీ కాదు"},{"en":"D. Both reduced and oxidised","te":"రెండూ"}],"ans":1,"hint":"C: 0 &rarr; +4 (oxidised); O: 0 &rarr; &minus;2 (reduced); combustion is redox","exp":"Carbon is oxidised (0 &rarr; +4). సమాధానం B"},
+{"sec":"physics","secEn":null,"secTe":null,"diff":"hard","type":"content","en":"27. 'Photoelectric effect': when frequency is below threshold frequency, electrons are:","te":"27. 'కాంత విద్యుత్ ప్రభావం': పౌనఃపున్యం థ్రెషోల్డ్ కంటే తక్కువైతే ఎలక్ট్రాన్లు?","opts":[{"en":"A. Emitted with low energy","te":"తక్కువ శక్తితో విడుదలవుతాయి"},{"en":"B. NOT emitted regardless of intensity","te":"తీవ్రత ఎంత ఎక్కువ అయినా విడుదలవ్వవు"},{"en":"C. Emitted slowly","te":"నెమ్మదిగా విడుదలవుతాయి"},{"en":"D. Emitted with double energy","te":"రెట్టింపు శక్తితో విడుదలవుతాయి"}],"ans":1,"hint":"Below threshold: no emission no matter how intense; threshold=minimum frequency; Einstein 1905","exp":"Below threshold: NO emission regardless of intensity. సమాధానం B"},
+{"sec":"physics","secEn":null,"secTe":null,"diff":"hard","type":"content","en":"28. 'Faraday&apos;s 2nd Law' of electrolysis states:","te":"28. ఫారడే 2వ నియమం ఏమి చెప్తుంది?","opts":[{"en":"A. Same as 1st law","te":"1వ నియమం అదే"},{"en":"B. When same charge passed through different electrolytes, mass deposited is proportional to equivalent weight","te":"వేర్వేరు విద్యుద్విశ్లేష్యాల గుండా అదే చార్జ్ పంపినప్పుడు నిక్షేపించిన ద్రవ్యరాశి తుల్య బరువుకు అనుపాతంలో"},{"en":"C. Voltage determines mass","te":"వోల్టేజ్ ద్రవ్యరాశి నిర్ణయిస్తుంది"},{"en":"D. Current is constant","te":"విద్యుత్ స్థిరంగా"}],"ans":1,"hint":"Faraday 2nd: m/E=constant; E=equivalent weight=Molar mass/valency; electrochemical equivalents","exp":"Faraday 2nd: mass &propto; equivalent weight (same charge, diff electrolytes). సమాధానం B"},
+{"sec":"physics","secEn":null,"secTe":null,"diff":"hard","type":"content","en":"29. Which fuel is considered the 'fuel of the future' due to its high calorific value and clean burning?","te":"29. అధిక కాలోరిఫిక్ విలువ మరియు పరిశుభ్ర దహనం వల్ల 'భవిష్యత్ ఇంధనం' అని పిలువబడేది?","opts":[{"en":"A. Coal","te":"బొగ్గు"},{"en":"B. Natural gas","te":"సహజ వాయువు"},{"en":"C. Hydrogen","te":"హైడ్రోజన్"},{"en":"D. Petroleum","te":"పెట్రోలియం"}],"ans":2,"hint":"Hydrogen: ~142 MJ/kg; burns to water only; no CO2; fuel cell applications; challenge: storage","exp":"Hydrogen: future fuel; high calorific value, burns to water only. సమాధానం C"},
+{"sec":"physics","secEn":null,"secTe":null,"diff":"hard","type":"content","en":"30. The 'work function' (&phi;) in photoelectric effect is:","te":"30. కాంత విద్యుత్ ప్రభావంలో 'పని ఫంక్షన్' (&phi;) అంటే?","opts":[{"en":"A. Energy of emitted electron","te":"విడుదలైన ఎలక్ట్రాన్ శక్తి"},{"en":"B. Minimum energy needed to remove electron from metal surface (= hf&sub;0;)","te":"లోహ ఉపరితలం నుండి ఎలక్ట్రాన్ తొలగించడానికి కావలసిన కనీస శక్తి (= hf₀)"},{"en":"C. Kinetic energy of photon","te":"ఫోటాన్ గతిశక్తి"},{"en":"D. Frequency of light","te":"కాంతి పౌనఃపున్యం"}],"ans":1,"hint":"Work function: &phi;=hf&sub;0; threshold; KE_max=hf&minus;&phi;; different for different metals","exp":"Work function: minimum energy to eject electron from metal. సమాధానం B"},
+{"sec":"physics","secEn":null,"secTe":null,"diff":"hard","type":"content","en":"31. 'Specific heat' of water is 4200 J/kg/K. Heat needed to raise 3 kg of water from 20&deg;C to 50&deg;C?","te":"31. నీటి విశిష్ట ఉష్ణం 4200 J/kg/K. 3 కి.గ్రా. నీటిని 20&deg;C నుండి 50&deg;C కి పెంచడానికి కావలసిన ఉష్ణం?","opts":[{"en":"A. 252,000 J","te":"252,000 J"},{"en":"B. 378,000 J","te":"378,000 J"},{"en":"C. 420,000 J","te":"420,000 J"},{"en":"D. 630,000 J","te":"630,000 J"}],"ans":1,"hint":"Q=mc&Delta;T=3&times;4200&times;30=378,000 J","exp":"Q=378,000 J. &check; సమాధానం B"},
+{"sec":"physics","secEn":null,"secTe":null,"diff":"hard","type":"content","en":"32. 'Angular momentum' of a planet around sun is conserved (Kepler&apos;s 2nd Law). Why?","te":"32. సూర్యుని చుట్టూ గ్రహం 'కోణీయ ద్రవ్యవేగం' సంరక్షించబడుతుంది. ఎందుకు?","opts":[{"en":"A. Gravitational force is constant","te":"గురుత్వ బలం స్థిరంగా"},{"en":"B. No external torque acts on the planet (gravity is central/radial force)","te":"గ్రహంపై బాహ్య టార్క్ వర్తించదు (గురుత్వం కేంద్రీయ/రేడియల్ బలం)"},{"en":"C. Speed is always constant","te":"వేగం ఎల్లప్పుడూ స్థిరంగా"},{"en":"D. Mass changes","te":"ద్రవ్యరాశి మారుతుంది"}],"ans":1,"hint":"L=r&times;p; central force: torque=r&times;F=0 (F parallel to r); dL/dt=0; L conserved; Kepler's equal areas","exp":"Angular momentum conserved: gravity is central force, zero torque. సమాధానం B"},
+{"sec":"physics","secEn":null,"secTe":null,"diff":"med","type":"content","en":"33. 'Dispersion' separates white light into spectrum because different colours have different:","te":"33. 'వర్ణ విక్షేపణం' (Dispersion) తెల్లని కాంతిని వర్ణపటంలో వేరు చేస్తుంది ఎందుకంటే వేర్వేరు రంగులకు?","opts":[{"en":"A. Intensities","te":"తీవ్రతలు"},{"en":"B. Refractive indices in glass (n varies with wavelength)","te":"గాజులో వేర్వేరు వక్రీభవన సూచికలు (n తరంగదైర్ఘ్యంతో మారుతుంది)"},{"en":"C. Speeds in vacuum","te":"శూన్యంలో వేగాలు"},{"en":"D. Masses","te":"ద్రవ్యరాశులు"}],"ans":1,"hint":"Dispersion: n(violet)>n(red) in glass; different deviation; VIBGYOR produced","exp":"Dispersion: different refractive indices for different wavelengths. సమాధానం B"},
+{"sec":"physics","secEn":null,"secTe":null,"diff":"med","type":"content","en":"34. 'Corrosion' of iron (rusting) is prevented by which of the following?","te":"34. ఇనుమునకు తుప్పు పట్టడం నివారించే పద్ధతి?","opts":[{"en":"A. Painting, galvanising and alloying","te":"పెయింటింగ్, గాల్వనీకరణ మరియు మిశ్రమాలు"},{"en":"B. Keeping wet always","te":"ఎల్లప్పుడూ తడిగా ఉంచడం"},{"en":"C. Heating to high temperature","te":"అధిక ఉష్ణోగ్రతకు వేడి చేయడం"},{"en":"D. Exposing to oxygen","te":"ఆక్సిజన్‌కు గురి చేయడం"}],"ans":0,"hint":"Prevent corrosion: paint (barrier), galvanise (Zn sacrificial anode), alloy (stainless steel with Cr/Ni)","exp":"Corrosion prevention: painting, galvanising, alloying. సమాధానం A"},
+{"sec":"physics","secEn":null,"secTe":null,"diff":"med","type":"content","en":"35. The unit of 'electric potential' (voltage) is:","te":"35. 'విద్యుత్ పొటెన్షియల్' (Voltage) యూనిట్?","opts":[{"en":"A. Ampere","te":"ఆంపియర్"},{"en":"B. Ohm","te":"ఓమ్"},{"en":"C. Volt (J/C)","te":"వోల్ట్ (J/C)"},{"en":"D. Watt","te":"వాట్"}],"ans":2,"hint":"Voltage (potential difference): V=W/Q; unit=Volt=Joule/Coulomb; V=IR","exp":"Voltage unit: Volt (J/C). సమాధానం C"},
+{"sec":"physics","secEn":null,"secTe":null,"diff":"med","type":"content","en":"36. 'Fermentation' of glucose by yeast in ABSENCE of oxygen produces:","te":"36. ఆక్సిజన్ లేకుండా ఈస్ట్ చేత గ్లూకోజ్ 'అపుటన' (Fermentation) ఏమి ఉత్పత్తి చేస్తుంది?","opts":[{"en":"A. CO&sub;2; and water only","te":"CO&sub;2; మరియు నీరు మాత్రమే"},{"en":"B. Ethanol (C&sub;2;H&sub;5;OH) and CO&sub;2;","te":"ఇథనాల్ మరియు CO&sub;2;"},{"en":"C. Lactic acid only","te":"లాక్టిక్ ఆమ్లం మాత్రమే"},{"en":"D. Acetic acid","te":"అసిటిక్ ఆమ్లం"}],"ans":1,"hint":"Yeast fermentation: C&sub;6;H&sub;12;O&sub;6;&rarr;2C&sub;2;H&sub;5;OH+2CO&sub;2;+2ATP; anaerobic","exp":"Fermentation by yeast: ethanol + CO2. సమాధానం B"},
+{"sec":"physics","secEn":"Physical Science - Methodology (4 Marks)","secTe":"భౌతిక శాస్త్రం - బోధనా పద్ధతి","diff":"med","type":"meth","en":"37. 'Inquiry-based Science education' (IBSE) at secondary level includes which student actions?","te":"37. ద్వితీయ స్థాయిలో 'విచారణ ఆధారిత విజ్ఞాన విద్య' (IBSE) లో విద్యార్థులు ఏ చర్యలు చేస్తారు?","opts":[{"en":"A. Only listening to teacher","te":"ఉపాధ్యాయుడిని వినడం మాత్రమే"},{"en":"B. Ask questions, design investigations, collect and analyse data, communicate conclusions","te":"ప్రశ్నలు అడగడం, విచారణలు రూపొందించడం, డేటా సేకరించి విశ్లేషించడం, నిర్ధారణలు తెలియజేయడం"},{"en":"C. Read textbook and answer questions","te":"పాఠ్యపుస్తకం చదివి ప్రశ్నలకు సమాధానం"},{"en":"D. Memorise laws and formulas","te":"నియమాలు మరియు సూత్రాలు కంఠస్థం"}],"ans":1,"hint":"IBSE: authentic science practices; student as scientist; question&rarr;design&rarr;collect&rarr;analyse&rarr;communicate","exp":"IBSE: question, design, collect, analyse, communicate. సమాధానం B"},
+{"sec":"physics","secEn":null,"secTe":null,"diff":"med","type":"meth","en":"38. 'Formative assessment' in a Physics lesson can be done through:","te":"38. Physics పాఠంలో 'రూపాత్మక మూల్యాంకనం' ఏ విధంగా చేయవచ్చు?","opts":[{"en":"A. Only annual examination","te":"వార్షిక పరీక్ష మాత్రమే"},{"en":"B. Quick questions, thumbs up/down, exit tickets, observation, traffic lights — giving immediate feedback","te":"శీఘ్ర ప్రశ్నలు, thumbs up/down, exit tickets, పరిశీలన, traffic lights — వెంటనే అభిప్రాయం ఇవ్వడం"},{"en":"C. Only lab practical exam","te":"ప్రాయోగిక పరీక్ష మాత్రమే"},{"en":"D. Class rank list","te":"తరగతి ర్యాంక్ జాబితా"}],"ans":1,"hint":"FA strategies: questioning, observation, mini-whiteboards, exit tickets, think-pair-share","exp":"Formative: quick questions, exit tickets, observation, immediate feedback. సమాధానం B"},
+{"sec":"physics","secEn":null,"secTe":null,"diff":"med","type":"meth","en":"39. 'CCE' (Continuous Comprehensive Evaluation) in Science was designed to:","te":"39. విజ్ఞాన శాస్త్రంలో 'CCE' రూపొందించబడింది?","opts":[{"en":"A. Replace all examinations","te":"అన్ని పరీక్షలు భర్తీ చేయడానికి"},{"en":"B. Reduce exam stress and assess holistically — both scholastic (FA+SA) and co-scholastic (values, life skills)","te":"పరీక్ష ఒత్తిడి తగ్గించడానికి మరియు సమగ్రంగా మూల్యాంకించడానికి — శాస్త్రీయ (FA+SA) మరియు సహ-శాస్త్రీయ (విలువలు, జీవన నైపుణ్యాలు)"},{"en":"C. Only rank students","te":"విద్యార్థులకు ర్యాంకులు మాత్రమే"},{"en":"D. Reduce teacher workload","te":"ఉపాధ్యాయుని పని తగ్గించడం"}],"ans":1,"hint":"CCE: RTE mandate; holistic; reduce rote learning; continuous (FA) + terminal (SA)","exp":"CCE: reduce stress, holistic assessment — scholastic + co-scholastic. సమాధానం B"},
+{"sec":"physics","secEn":null,"secTe":null,"diff":"med","type":"meth","en":"40. 'PhET simulations' in Physics teaching are most useful for:","te":"40. Physics బోధనలో 'PhET simulations' అత్యంత ఉపయోగపడేది?","opts":[{"en":"A. Replacing all practical experiments","te":"అన్ని ప్రాయోగిక ప్రయోగాలు భర్తీ"},{"en":"B. Visualising invisible/microscopic phenomena (e.g., atomic structure, electric fields), safe alternatives and unlimited repetition","te":"అదృశ్య/సూక్ష్మ దృగ్విషయాలు (అటోమిక్ నిర్మాణం, విద్యుత్ క్షేత్రాలు) దృశ్యమానం చేయడానికి, సురక్షిత ప్రత్యామ్నాయాలు మరియు అపరిమిత పునరావృత్తి"},{"en":"C. Playing games in class","te":"తరగతిలో ఆటలు"},{"en":"D. Taking attendance","te":"హాజరు తీసుకోవడం"}],"ans":1,"hint":"PhET: University of Colorado; free simulations; visualise atomic/subatomic; students explore variables","exp":"PhET: visualise microscopic phenomena, safe alternatives, unlimited repetition. సమాధానం B"},
+{"sec":"biology","secEn":"Biological Science - Content (16 Marks)","secTe":"జీవ శాస్త్రం - విషయాంశం","diff":"hard","type":"content","en":"41. 'Transcription' process in gene expression: which strand of DNA serves as template?","te":"41. జీన్ వ్యక్తీకరణలో 'ట్రాన్స్‌క్రిప్షన్' ప్రక్రియలో DNA యొక్క ఏ తంతువు template గా పని చేస్తుంది?","opts":[{"en":"A. Both strands simultaneously","te":"రెండు తంతువులు ఒకేసారి"},{"en":"B. Template strand (antisense/non-coding strand, read 3'&rarr;5')","te":"Template తంతువు (antisense/non-coding, 3'&rarr;5' చదవడం)"},{"en":"C. Coding strand (sense strand)","te":"Coding తంతువు (sense strand)"},{"en":"D. Neither strand","te":"ఏ తంతువూ కాదు"}],"ans":1,"hint":"Transcription: RNA pol reads template 3'&rarr;5'; synthesises mRNA 5'&rarr;3'; mRNA sequence same as coding strand","exp":"Transcription uses template (antisense) strand (3'&rarr;5'). సమాధానం B"},
+{"sec":"biology","secEn":null,"secTe":null,"diff":"hard","type":"content","en":"42. 'Endosperm' in angiosperm seeds is:","te":"42. ఆంజియోస్పెర్మ్ విత్తనాలలో 'ఎండోస్పెర్మ్' అంటే?","opts":[{"en":"A. Diploid (2n) tissue","te":"Diploid (2n) కణజాలం"},{"en":"B. Triploid (3n) nutritive tissue formed by fertilisation of secondary nucleus with sperm","te":"ద్వితీయ కేంద్రకాన్ని శుక్రంతో ఫలదీకరణం చేయడం వల్ల ఏర్పడిన Triploid (3n) పోషక కణజాలం"},{"en":"C. Haploid (n) tissue","te":"Haploid (n) కణజాలం"},{"en":"D. Part of seed coat","te":"విత్తన పొర భాగం"}],"ans":1,"hint":"Double fertilisation: sperm+egg=zygote(2n); sperm+2 polar nuclei=endosperm(3n); nourishes embryo","exp":"Endosperm: triploid (3n), formed by double fertilisation. సమాధానం B"},
+{"sec":"biology","secEn":null,"secTe":null,"diff":"hard","type":"content","en":"43. 'Eutrophication' of a water body — what is the FINAL ecological consequence?","te":"43. జలాశయం 'యూట్రోఫికేషన్' యొక్క అంతిమ పర్యావరణ పరిణామం?","opts":[{"en":"A. Increased biodiversity","te":"జీవ వైవిధ్యం పెరుగుతుంది"},{"en":"B. Algal bloom &rarr; reduced light &rarr; dead algae decomposed by bacteria &rarr; O&sub;2; depletion &rarr; 'dead zone' for aquatic life","te":"ఆల్గా వ్యాప్తి &rarr; తగ్గిన కాంతి &rarr; బ్యాక్టీరియా ద్వారా కుళ్ళిన ఆల్గా &rarr; O&sub;2; తగ్గుదల &rarr; జలచర జీవులకు 'డెడ్ జోన్'"},{"en":"C. Cleaner water","te":"నీటి నాణ్యత పెరుగుతుంది"},{"en":"D. More fish production","te":"ఎక్కువ చేప ఉత్పత్తి"}],"ans":1,"hint":"Eutrophication: excess N/P &rarr; algal bloom &rarr; algae die &rarr; bacterial decomposition depletes O2 &rarr; hypoxia","exp":"Eutrophication: algal bloom &rarr; O2 depletion &rarr; dead zone. సమాధానం B"},
+{"sec":"biology","secEn":null,"secTe":null,"diff":"hard","type":"content","en":"44. 'Proofreading' during DNA replication is performed by:","te":"44. DNA పునరావృతి సమయంలో 'ప్రూఫ్‌రీడింగ్' ఎవరు చేస్తారు?","opts":[{"en":"A. RNA Polymerase","te":"RNA పాలిమరేజ్"},{"en":"B. DNA Polymerase (3'&rarr;5' exonuclease activity removes mismatched bases)","te":"DNA పాలిమరేజ్ (3'&rarr;5' exonuclease కార్యాచరణ తప్పు bases తొలగిస్తుంది)"},{"en":"C. DNA Ligase","te":"DNA లైగేజ్"},{"en":"D. Helicase","te":"హెలికేజ్"}],"ans":1,"hint":"DNA Pol III: 3'&rarr;5' exonuclease proofreads; removes mismatched; error rate 10&supMinus;&sup1;&deg; without proofreading","exp":"DNA Polymerase proofreads (3'&rarr;5' exonuclease). సమాధানం B"},
+{"sec":"biology","secEn":null,"secTe":null,"diff":"hard","type":"content","en":"45. 'Bioinformatics' tool 'BLAST' is used for:","te":"45. 'BLAST' (బయోఇన్ఫర్మాటిక్స్) సాధనం దేనికి వాడతారు?","opts":[{"en":"A. Cell culture","te":"కణ సంస్కృతి"},{"en":"B. Comparing DNA/protein sequences to find similarities across databases","te":"డేటాబేస్లలో సమానత్వాలు కనుగొనడానికి DNA/ప్రొటీన్ శ్రేణులు పోల్చడం"},{"en":"C. Microscopy","te":"సూక్ష్మదర్శిని"},{"en":"D. Gel electrophoresis","te":"జెల్ ఎలెక్ట్రోఫోరెసిస్"}],"ans":1,"hint":"BLAST (Basic Local Alignment Search Tool): compares sequences; finds homologous genes; evolutionary relationships","exp":"BLAST: comparing DNA/protein sequences across databases. సమాధానం B"},
+{"sec":"biology","secEn":null,"secTe":null,"diff":"hard","type":"content","en":"46. 'Western Blot' detects specific proteins. Which molecule serves as the probe?","te":"46. 'వెస్టర్న్ బ్లాట్' నిర్దిష్ట ప్రొటీన్లు నిర్ధారిస్తుంది. ఏ అణువు probe గా వాడతారు?","opts":[{"en":"A. DNA primer","te":"DNA primer"},{"en":"B. Specific antibody (labelled with enzyme or radioactivity)","te":"నిర్దిష్ట యాంటీబాడీ (ఎంజైమ్ లేదా రేడియోయాక్టివిటీతో గుర్తించబడినది)"},{"en":"C. Restriction enzyme","te":"Restriction enzyme"},{"en":"D. RNA","te":"RNA"}],"ans":1,"hint":"Western blot: SDS-PAGE separates proteins; transfer to nitrocellulose; primary+secondary antibody; ECL detection","exp":"Western blot probe: specific antibody. సమాధానం B"},
+{"sec":"biology","secEn":null,"secTe":null,"diff":"hard","type":"content","en":"47. 'Biopiracy' (unauthorised use of biological resources) is addressed by:","te":"47. 'బయోపైరసీ' (జీవ వనరుల అనధికార వినియోగం) ఏమి పరిష్కరిస్తుంది?","opts":[{"en":"A. CRISPR technology","te":"CRISPR సాంకేతికత"},{"en":"B. Convention on Biological Diversity (CBD, 1992) and Nagoya Protocol — fair benefit-sharing","te":"జీవ వైవిధ్యంపై ఒడంబడిక (CBD, 1992) మరియు నాగోయా ప్రోటోకాల్ — న్యాయమైన ప్రయోజన పంపకం"},{"en":"C. Cloning regulations","te":"క్లోనింగ్ నిబంధనలు"},{"en":"D. Antibiotic regulations","te":"యాంటీబయాటిక్ నిబంధనలు"}],"ans":1,"hint":"CBD (1992): access and benefit-sharing; Nagoya Protocol (2010): operationalises CBD; India: Biological Diversity Act 2002","exp":"Biopiracy addressed by CBD and Nagoya Protocol. సమాధానం B"},
+{"sec":"biology","secEn":null,"secTe":null,"diff":"hard","type":"content","en":"48. 'Cardiac muscle' unique features compared to skeletal muscle:","te":"48. 'హృదయ కండరం' అస్థి కండరంతో పోలిస్తే ప్రత్యేక లక్షణాలు?","opts":[{"en":"A. Voluntary, striated","te":"ఐచ్ఛిక, రేఖలు"},{"en":"B. Involuntary, striated, branched with intercalated discs — continuous rhythmic contraction","te":"అనైచ్ఛిక, రేఖలు, intercalated discs తో శాఖలు — నిరంతర లయబద్ధ సంకోచం"},{"en":"C. Non-striated, involuntary","te":"రేఖలు లేని, అనైచ్ఛిక"},{"en":"D. Voluntary, non-striated","te":"ఐచ్ఛిక, రేఖలు లేని"}],"ans":1,"hint":"Cardiac: involuntary(ANS), striated, branched, intercalated discs (gap junctions+desmosomes), syncytium","exp":"Cardiac: involuntary, striated, branched, intercalated discs. సమాధానం B"},
+{"sec":"biology","secEn":null,"secTe":null,"diff":"hard","type":"content","en":"49. Which type of RNA carries amino acids to ribosome during translation?","te":"49. అనువాదం సమయంలో రైబోజోమ్‌కు అమైనో ఆమ్లాలు తీసుకెళ్ళే RNA రకం?","opts":[{"en":"A. mRNA","te":"mRNA"},{"en":"B. tRNA (Transfer RNA) with anticodon loop","te":"tRNA (Transfer RNA) anticodon loop తో"},{"en":"C. rRNA","te":"rRNA"},{"en":"D. snRNA","te":"snRNA"}],"ans":1,"hint":"tRNA: cloverleaf shape; anticodon (3 bases) recognises codon; amino acid attached at 3' CCA end","exp":"tRNA carries amino acids to ribosome (anticodon pairs with codon). సమాధానం B"},
+{"sec":"biology","secEn":null,"secTe":null,"diff":"hard","type":"content","en":"50. 'Genetic engineering' uses restriction enzymes to create 'sticky ends'. These are:","te":"50. 'జన్యు ఇంజనీరింగ్' లో restriction enzymes 'sticky ends' ఏర్పరుస్తాయి. ఇవి?","opts":[{"en":"A. Short single-stranded complementary overhangs that allow precise joining of DNA fragments","te":"DNA ఖండాలను ఖచ్చితంగా జోడించడానికి అనుమతించే చిన్న single-stranded complementary overhangs"},{"en":"B. Blunt ends only","te":"Blunt ends మాత్రమే"},{"en":"C. Long double-stranded overhangs","te":"పొడవైన double-stranded overhangs"},{"en":"D. Random breaks in DNA","te":"DNA లో యాదృచ్ఛిక విరాళాలు"}],"ans":0,"hint":"Type II restriction enzymes cut at palindromic sequences; 4-6 bp sticky ends; compatible ends can be ligated","exp":"Sticky ends: short single-stranded overhangs for precise DNA joining. సమాధానం A"},
+{"sec":"biology","secEn":null,"secTe":null,"diff":"hard","type":"content","en":"51. 'Succession' in ecology: 'primary succession' starts with:","te":"51. పర్యావరణ శాస్త్రంలో 'అనుక్రమణ': 'ప్రాథమిక అనుక్రమణ' ఏమి నుండి ప్రారంభమవుతుంది?","opts":[{"en":"A. Disturbed existing ecosystem","te":"ఉన్న పర్యావరణ వ్యవస్థ చెదరగొట్టబడటం"},{"en":"B. Bare rock or newly formed land with NO prior life (pioneer=lichens)","te":"మునుపటి జీవం లేని నగ్నశిల లేదా కొత్తగా ఏర్పడిన భూమి (pioneer=lichens)"},{"en":"C. Forest fire","te":"అడవి అగ్ని"},{"en":"D. Flood-affected land","te":"వరద ప్రభావిత భూమి"}],"ans":1,"hint":"Primary succession: no soil; lichens (pioneer) &rarr; mosses &rarr; ferns &rarr; shrubs &rarr; trees; takes 1000s of years","exp":"Primary succession: starts on bare rock, no prior life (lichens=pioneer). సమాధానం B"},
+{"sec":"biology","secEn":null,"secTe":null,"diff":"hard","type":"content","en":"52. 'Hybridoma' technology (Milstein & Kohler) produces monoclonal antibodies by fusing:","te":"52. 'హైబ్రిడోమా' సాంకేతికత (మిల్స్టీన్ & కోహ్లర్) మోనోక్లోనల్ యాంటీబాడీలు ఉత్పత్తి చేయడానికి ఏమి కలుపుతుంది?","opts":[{"en":"A. Two B-cells","te":"రెండు B-కణాలు"},{"en":"B. Antigen-stimulated B-cell + myeloma (cancer) cell = immortal hybridoma that produces specific Ab","te":"యాంటిజెన్ ప్రేరిత B-కణం + మైలోమా (కేన్సర్) కణం = నిర్దిష్ట Ab ఉత్పత్తి చేసే immortal hybridoma"},{"en":"C. T-cell + B-cell","te":"T-కణం + B-కణం"},{"en":"D. Two cancer cells","te":"రెండు కేన్సర్ కణాలు"}],"ans":1,"hint":"Milstein & Kohler (Nobel 1984): HAT selection medium; hybridoma immortal; produces identical monoclonal Ab","exp":"Hybridoma: B-cell + myeloma = immortal hybridoma producing monoclonal Ab. సమాధానం B"},
+{"sec":"biology","secEn":null,"secTe":null,"diff":"med","type":"content","en":"53. 'Osmosis' is the movement of water from:","te":"53. 'అభిసరణం' (Osmosis) నీరు ఏ దిశలో కదులుతుంది?","opts":[{"en":"A. High solute to low solute concentration","te":"అధిక solute నుండి తక్కువ solute"},{"en":"B. High water potential (low solute) to low water potential (high solute) across semi-permeable membrane","te":"అధిక నీటి పొటెన్షియల్ (తక్కువ solute) నుండి తక్కువ నీటి పొటెన్షియల్ (అధిక solute) వైపు అర్ధ-పారగమ్య పొర ద్వారా"},{"en":"C. Low to high water potential","te":"తక్కువ నుండి అధిక నీటి పొటెన్షియల్"},{"en":"D. Random direction","te":"యాదృచ్ఛిక దిశలో"}],"ans":1,"hint":"Osmosis: water moves from high ψw (dilute) to low ψw (concentrated) through semi-permeable membrane","exp":"Osmosis: high water potential to low water potential via semi-permeable membrane. సమాధానం B"},
+{"sec":"biology","secEn":null,"secTe":null,"diff":"med","type":"content","en":"54. 'Gibberellins' were first discovered in which organism?","te":"54. 'జిబ్రెల్లిన్లు' మొదట ఏ జీవిలో కనుగొన్నారు?","opts":[{"en":"A. Bacteria","te":"బ్యాక్టీరియా"},{"en":"B. Fungus Gibberella fujikuroi (causing 'foolish seedling disease' in rice)","te":"శిలీంద్రం Gibberella fujikuroi (వరిలో 'వెర్రి మొలక వ్యాధి' కలిగిస్తుంది)"},{"en":"C. Algae","te":"ఆల్గే"},{"en":"D. Virus","te":"వైరస్"}],"ans":1,"hint":"Kurosawa (1926): Gibberella fujikuroi secretes GA causing bakanae disease (rice elongation)","exp":"Gibberellins: first found in Gibberella fujikuroi (bakanae disease rice). సమాధానం B"},
+{"sec":"biology","secEn":null,"secTe":null,"diff":"med","type":"content","en":"55. 'Lymph nodes' in the body function as:","te":"55. శరీరంలో 'లింఫ్ నోడ్లు' ఏమి చేస్తాయి?","opts":[{"en":"A. Produce red blood cells","te":"ఎర్ర రక్తకణాలు ఉత్పత్తి"},{"en":"B. Filter lymph and provide sites for immune cell activation and pathogen trapping","te":"లింఫ్ వడపోయడం మరియు రోగనిరోధక కణాల చురుకుపడటం మరియు రోగకారకాలను బంధించే ప్రదేశాలు"},{"en":"C. Produce insulin","te":"ఇన్సులిన్ ఉత్పత్తి"},{"en":"D. Absorb oxygen","te":"ఆక్సిజన్ శోషించడం"}],"ans":1,"hint":"Lymph nodes: filter lymph; B/T cells; germinal centres; enlarge during infection; scattered along lymph vessels","exp":"Lymph nodes: filter lymph, immune cell activation, trap pathogens. సమాధానం B"},
+{"sec":"biology","secEn":null,"secTe":null,"diff":"med","type":"content","en":"56. 'Prokaryotes' differ from 'Eukaryotes' primarily because prokaryotes:","te":"56. 'ప్రొకారియోట్లు' 'యూకారియోట్లు' నుండి ప్రాథమికంగా ఏందుకు భిన్నంగా ఉంటాయి?","opts":[{"en":"A. Are always larger","te":"ఎల్లప్పుడూ పెద్దవి"},{"en":"B. Lack membrane-bound nucleus and organelles; have 70S ribosomes; circular DNA","te":"పొర-బద్ధ కేంద్రకం మరియు అవయవాలు లేవు; 70S రైబోజోమ్లు; వృత్తాకార DNA"},{"en":"C. Cannot reproduce","te":"పునరుత్పత్తి చేయలేవు"},{"en":"D. Have chloroplasts always","te":"ఎల్లప్పుడూ క్లోరోప్లాస్టులు కలిగి"}],"ans":1,"hint":"Prokaryotes: no nuclear membrane, 70S ribosomes, circular DNA, no membrane-bound organelles; cell wall usually present","exp":"Prokaryotes: no membrane-bound nucleus, 70S ribosomes, circular DNA. సమాధానం B"},
+{"sec":"biology","secEn":"Biological Science - Methodology (4 Marks)","secTe":"జీవ శాస్త్రం - బోధనా పద్ధతి","diff":"med","type":"meth","en":"57. 'Differentiated instruction' (DI) in Biology classes with diverse learners involves:","te":"57. వైవిధ్యమైన అభ్యాసకులు కలిగిన జీవ శాస్త్ర తరగతులలో 'విభిన్న బోధన' (DI) ఏమి కలిగి ఉంటుంది?","opts":[{"en":"A. Giving identical tasks to all","te":"అందరికీ ఒకే పని"},{"en":"B. Adjusting content, process, product and learning environment based on readiness, interest and learning profile of students","te":"విద్యార్థుల సంసిద్ధత, ఆసక్తి మరియు అభ్యాస ప్రొఫైల్ ఆధారంగా విషయాంశం, ప్రక్రియ, ఉత్పత్తి మరియు అభ్యాస పర్యావరణం సర్దుబాటు"},{"en":"C. Grouping only by ability permanently","te":"సామర్థ్యం ఆధారంగా శాశ్వతంగా సమూహాలు"},{"en":"D. Ignoring individual differences","te":"వ్యక్తిగత తేడాలు విస్మరించడం"}],"ans":1,"hint":"Tomlinson's DI: 4 elements: content(what), process(how), product(outcome), environment; flexible grouping","exp":"DI: adjust content, process, product, environment for each learner's needs. సమాధానం B"},
+{"sec":"biology","secEn":null,"secTe":null,"diff":"med","type":"meth","en":"58. 'Lesson plan' (Unit plan) for Biology should include which key components?","te":"58. జీవ శాస్త్రం కోసం 'పాఠ్య ప్రణాళిక' (Lesson Plan) ఏ ముఖ్యమైన అంశాలు కలిగి ఉండాలి?","opts":[{"en":"A. Only topic title","te":"అంశం శీర్షిక మాత్రమే"},{"en":"B. Learning objectives, content, teaching strategies, materials, activities, assessment — all aligned","te":"అభ్యాస లక్ష్యాలు, విషయాంశం, బోధనా వ్యూహాలు, సామాగ్రి, కార్యాచరణలు, మూల్యాంకనం — అన్నీ అనుగుణంగా"},{"en":"C. Only assessment","te":"మూల్యాంకనం మాత్రమే"},{"en":"D. Only activities","te":"కార్యాచరణలు మాత్రమే"}],"ans":1,"hint":"Lesson plan: objectives(SMART), prior knowledge, content, methodology, TLM, activities, assessment, follow-up","exp":"Lesson plan: objectives, content, strategies, materials, activities, assessment. సమాధానం B"},
+{"sec":"biology","secEn":null,"secTe":null,"diff":"med","type":"meth","en":"59. 'Joyful Biology' teaching strategies include:","te":"59. 'ఆనందకరమైన జీవ శాస్త్రం' బోధనా వ్యూహాలు?","opts":[{"en":"A. Only lecturing in class","te":"తరగతిలో ఉపన్యాసం మాత్రమే"},{"en":"B. Field trips, nature observation, stories of scientists, role play, models, games — making learning engaging and meaningful","te":"ఫీల్డ్ ట్రిప్లు, ప్రకృతి పరిశీలన, శాస్త్రవేత్తల కథలు, నాటకీకరణ, నమూనాలు, ఆటలు — అభ్యాసాన్ని నిమగ్నంగా మరియు అర్థవంతంగా చేయడం"},{"en":"C. Only memorisation","te":"కంఠస్థం మాత్రమే"},{"en":"D. Strict discipline only","te":"కఠిన క్రమశిక్షణ మాత్రమే"}],"ans":1,"hint":"Joyful learning: APSCF aligned; activities, games, field experience, stories; intrinsic motivation","exp":"Joyful Biology: field trips, nature study, role play, models, games. సమాధానం B"},
+{"sec":"biology","secEn":null,"secTe":null,"diff":"med","type":"meth","en":"60. 'Ex-situ conservation' differs from 'In-situ conservation' because ex-situ:","te":"60. 'ఆవాసేతర సంరక్షణ' (Ex-situ) 'ఆవాసస్థ సంరక్షణ' (In-situ) నుండి ఎందుకు భిన్నంగా ఉంటుంది?","opts":[{"en":"A. Protects species in natural habitat","te":"సహజ నివాసంలో జాతులు రక్షిస్తుంది"},{"en":"B. Maintains species OUTSIDE natural habitat: zoos, aquaria, botanical gardens, seed banks, gene banks","te":"సహజ నివాసం వెలుపల జాతులు నిర్వహిస్తుంది: జంతుప్రదర్శన, నీటి జలపాలు, వృక్షోద్యానాలు, విత్తన బ్యాంకులు"},{"en":"C. Only applies to plants","te":"మొక్కలకు మాత్రమే"},{"en":"D. Has no scientific value","te":"శాస్త్రీయ విలువ లేదు"}],"ans":1,"hint":"In-situ: national parks, sanctuaries, biosphere reserves; Ex-situ: zoo, seed bank; both complement","exp":"Ex-situ: maintains species OUTSIDE natural habitat (zoo, seed bank). సమాధానం B"}
+];
+
+
+var state={answers:{},hints:{},reveals:{}};
+var answered=0,correct=0,wrong=0,curFilter='all';
+function buildQ(){
+  var wrap=document.getElementById('qWrap');wrap.innerHTML='';
+  var lastSecKey='';
+  Q.forEach(function(q,i){
+    var sk=q.sec+(q.type==='meth'?'_m':'_c');
+    if(curFilter==='meth'&&q.type!=='meth')return;
+    if(curFilter==='hard'&&q.diff!=='hard')return;
+    if(curFilter!=='all'&&curFilter!=='meth'&&curFilter!=='hard'&&q.sec!==curFilter)return;
+    if(q.secEn&&sk!==lastSecKey){
+      lastSecKey=sk;
+      var lbl=document.createElement('div');lbl.className='sec-label';
+      var bg={maths:'#1a3a6e',physics:'#7a3a0a',biology:'#1a5a2e'};
+      var bgm={maths:'#3d1a8e',physics:'#5a2a0a',biology:'#0a3a1e'};
+      lbl.style.background=q.type==='meth'?bgm[q.sec]:bg[q.sec];
+      var code=q.sec==='maths'?'D.1.1':q.sec==='physics'?'D.1.2':'D.1.3';
+      var mt=q.type==='meth'?'<span class="meth-badge">Methodology</span>':'';
+      lbl.innerHTML='<span class="sec-badge">'+code+'</span> '+q.secEn+' / '+q.secTe+mt;
+      wrap.appendChild(lbl);
+    }
+    var card=document.createElement('div');
+    card.className='q-card'+(state.answers[i]!==undefined?(state.answers[i]===q.ans?' correct':' wrong'):'')+(q.type==='meth'?' methodology':'');
+    card.id='c'+i;
+    var db=q.diff==='hard'?'<span class="diff-badge diff-hard">&#9733;&#9733; Hard</span>':q.type==='meth'?'<span class="diff-badge type-meth">Meth</span>':'<span class="diff-badge diff-med">&#9733; Medium</span>';
+    var qn=document.createElement('div');qn.className='q-num'+(q.type==='meth'?' mn':'');qn.textContent=i+1;
+    var hd=document.createElement('div');hd.className='q-head';hd.appendChild(qn);
+    var bd=document.createElement('div');bd.className='q-body';
+    bd.innerHTML='<div class="q-en">'+q.en+db+'</div><div class="q-te">'+q.te+'</div>';
+    hd.appendChild(bd);card.appendChild(hd);
+    var opts=document.createElement('div');opts.className='opts';
+    q.opts.forEach(function(o,oi){
+      var btn=document.createElement('button');btn.className='opt';
+      btn.innerHTML='<div class="opt-en">'+o.en+'</div><div class="opt-te">'+o.te+'</div>';
+      btn.onclick=(function(qi,oi2){return function(){pick(qi,oi2);};})(i,oi);
+      if(state.answers[i]!==undefined){
+        btn.disabled=true;
+        if(oi===q.ans)btn.classList.add('show-correct');
+        if(state.answers[i]===oi&&oi!==q.ans)btn.classList.add('sel-wrong');
+        if(state.answers[i]===oi&&oi===q.ans)btn.className='opt sel-correct';
+      }
+      opts.appendChild(btn);
+    });
+    card.appendChild(opts);
+    var hb=document.createElement('div');hb.className='hint-box'+(state.hints[i]?' on':'');hb.id='h'+i;
+    hb.innerHTML='<b>Hint:</b> '+q.hint;card.appendChild(hb);
+    var ab=document.createElement('div');ab.className='ans-box'+(state.reveals[i]?' on':'');ab.id='a'+i;
+    ab.innerHTML='<b>Answer:</b> '+q.exp;card.appendChild(ab);
+    var btns=document.createElement('div');btns.className='q-btns';
+    var hBtn=document.createElement('button');hBtn.className='btn-hint'+(state.hints[i]?' active':'');
+    hBtn.innerHTML=state.hints[i]?'Hide Hint':'&#128161; Hint';
+    hBtn.onclick=(function(qi){return function(){state.hints[qi]=!state.hints[qi];buildQ();setTimeout(function(){var el=document.getElementById('c'+qi);if(el)el.scrollIntoView({behavior:'smooth',block:'nearest'});},80);};})(i);
+    var cBtn=document.createElement('button');cBtn.className='btn-check'+(state.reveals[i]?' active':'');
+    cBtn.innerHTML=state.reveals[i]?'Hide Answer':'&#10003; Check Answer';
+    cBtn.onclick=(function(qi){return function(){state.reveals[qi]=!state.reveals[qi];buildQ();setTimeout(function(){var el=document.getElementById('c'+qi);if(el)el.scrollIntoView({behavior:'smooth',block:'nearest'});},80);};})(i);
+    btns.appendChild(hBtn);btns.appendChild(cBtn);card.appendChild(btns);wrap.appendChild(card);
+  });
+}
+function pick(qi,oi){
+  if(state.answers[qi]!==undefined)return;
+  state.answers[qi]=oi;answered++;
+  if(oi===Q[qi].ans)correct++;else wrong++;
+  updateScore();buildQ();
+  setTimeout(function(){var el=document.getElementById('c'+qi);if(el)el.scrollIntoView({behavior:'smooth',block:'center'});},100);
+}
+function updateScore(){
+  document.getElementById('scoreDsp').textContent=correct+'/60';
+  document.getElementById('progTxt').textContent=answered+' / 60 answered';
+  var p=Math.round(answered/60*100);
+  document.getElementById('progPct').textContent=p+'%';
+  document.getElementById('progFill').style.width=p+'%';
+  document.getElementById('hdrFill').style.width=p+'%';
+  document.getElementById('sAns').textContent=answered;
+  document.getElementById('sCorr').textContent=correct;
+  document.getElementById('sWrong').textContent=wrong;
+  document.getElementById('sPend').textContent=60-answered;
+}
+function filter(s){
+  curFilter=s;
+  var tabs=document.querySelectorAll('.tab');
+  var keys=['all','maths','physics','biology','meth','hard'];
+  tabs.forEach(function(b,i){b.classList.toggle('active',keys[i]===s);});
+  buildQ();window.scrollTo({top:0,behavior:'smooth'});
+}
+function resetAll(){
+  if(!confirm('Reset all?'))return;
+  Object.keys(state.answers).forEach(function(k){delete state.answers[k];});
+  Object.keys(state.hints).forEach(function(k){delete state.hints[k];});
+  Object.keys(state.reveals).forEach(function(k){delete state.reveals[k];});
+  answered=0;correct=0;wrong=0;updateScore();buildQ();
+}
+buildQ();updateScore();
+</script></body></html>

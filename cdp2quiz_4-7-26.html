@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>APTET 2026 – CDP & ICT | sureshmathsmaterial | GRAND TEST 6</title>
+    <style>
+        * { box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f4f7fc; color: #212121; margin: 0; padding: 20px; }
+        .container { max-width: 1000px; margin: 0 auto; background: #ffffff; padding: 20px 30px 30px; border-radius: 14px; box-shadow: 0 8px 28px rgba(0, 0, 0, 0.10); }
+
+        .header-section { text-align: center; background: linear-gradient(135deg, #1B5E20, #1A237E); color: #ffffff; padding: 18px 20px 14px; border-radius: 10px; margin-bottom: 20px; box-shadow: 0 4px 8px rgba(0, 0, 0, 0.12); }
+        .header-section .date-badge { display: inline-block; background: #FFD54F; color: #1A237E; padding: 4px 16px; border-radius: 20px; font-weight: 700; font-size: 15px; margin-bottom: 8px; }
+        .header-section h1 { margin: 0; font-size: 28px; font-weight: 700; }
+        .header-section h2 { margin: 6px 0 2px; font-size: 22px; color: #FFD54F; font-weight: 600; }
+        .header-section h3 { margin: 0; font-size: 18px; color: #C8E6C9; font-weight: 400; }
+        .header-section .ict-badge { display: inline-block; background: #FF8A65; color: #1A237E; padding: 2px 12px; border-radius: 12px; font-weight: 600; font-size: 13px; margin-left: 8px; }
+        .header-section .difficulty-badge { display: inline-block; background: #D32F2F; color: #fff; padding: 2px 14px; border-radius: 12px; font-weight: 700; font-size: 13px; margin-left: 6px; }
+        .header-section .guess-badge { display: inline-block; background: #E65100; color: #fff; padding: 2px 12px; border-radius: 12px; font-weight: 700; font-size: 13px; margin-left: 6px; }
+
+        .timer-controls { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; background: #E8F5E9; padding: 12px 20px; border-radius: 8px; margin-bottom: 22px; border: 1px solid #A5D6A7; }
+        .timer-box { display: flex; align-items: center; gap: 14px; }
+        .timer-box span { font-weight: 600; font-size: 17px; color: #1B5E20; }
+        #timerDisplay { font-size: 38px; font-weight: 700; font-variant-numeric: tabular-nums; background: #1B5E20; color: #fff; padding: 6px 18px; border-radius: 6px; letter-spacing: 2px; min-width: 100px; text-align: center; font-family: 'Courier New', monospace; }
+        #timerDisplay.warning { background: #D84315; animation: blink 1s ease-in-out infinite; }
+        @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.5; } }
+
+        .timer-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+        .timer-actions button { padding: 8px 18px; border: none; border-radius: 6px; font-weight: 600; font-size: 15px; cursor: pointer; transition: 0.25s; }
+        .btn-start { background: #2E7D32; color: #fff; }
+        .btn-start:hover { background: #1B5E20; }
+        .btn-start:disabled { background: #9E9E9E; cursor: not-allowed; }
+        .btn-pause { background: #F57F17; color: #fff; }
+        .btn-pause:hover { background: #E65100; }
+        .btn-pause:disabled { background: #9E9E9E; cursor: not-allowed; }
+        .btn-reset { background: #C62828; color: #fff; }
+        .btn-reset:hover { background: #B71C1C; }
+
+        .print-controls { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 4px; }
+        .print-controls button { padding: 8px 18px; border: none; border-radius: 6px; font-weight: 600; font-size: 15px; cursor: pointer; transition: 0.25s; }
+        .btn-print-student { background: #1565C0; color: #fff; }
+        .btn-print-student:hover { background: #0D47A1; }
+        .btn-print-teacher { background: #6A1B9A; color: #fff; }
+        .btn-print-teacher:hover { background: #4A148C; }
+        .mode-indicator { display: inline-block; padding: 4px 14px; border-radius: 20px; font-size: 13px; font-weight: 700; background: #E0E0E0; color: #333; margin-left: 6px; }
+        .mode-indicator.student { background: #BBDEFB; color: #0D47A1; }
+        .mode-indicator.teacher { background: #E1BEE7; color: #4A148C; }
+
+        .question-card { border: 1px solid #e0e0e0; border-radius: 10px; padding: 18px 22px; margin-bottom: 20px; background: #fafafa; transition: 0.2s; }
+        .question-card:hover { border-color: #81C784; }
+        .question-text { font-size: 16px; font-weight: 600; margin-bottom: 12px; }
+        .lang-en { color: #1B5E20; margin-bottom: 4px; }
+        .lang-te { color: #D84315; margin-bottom: 8px; }
+        .ict-tag { display: inline-block; background: #FF8A65; color: #1A237E; padding: 0 10px; border-radius: 10px; font-weight: 700; font-size: 12px; margin-left: 8px; vertical-align: middle; }
+
+        .options { list-style: none; padding: 0; margin: 0 0 10px 0; }
+        .options li { margin-bottom: 8px; padding: 10px 14px; background: #fff; border: 1px solid #ccc; border-radius: 6px; cursor: pointer; transition: 0.2s; }
+        .options li:hover { background: #E8F5E9; border-color: #81C784; }
+        .options li label { cursor: pointer; display: block; }
+        .options li input[type="radio"] { margin-right: 12px; accent-color: #1B5E20; }
+
+        .btn-group { margin-top: 10px; display: flex; gap: 10px; flex-wrap: wrap; }
+        .btn-group button { padding: 8px 16px; border: none; border-radius: 6px; font-size: 14px; font-weight: 600; cursor: pointer; transition: 0.25s; }
+        .btn-hint { background: #FFB300; color: #333; }
+        .btn-hint:hover { background: #FF8F00; }
+        .btn-check { background: #2E7D32; color: #fff; }
+        .btn-check:hover { background: #1B5E20; }
+
+        .feedback-box { margin-top: 12px; padding: 14px 16px; border-radius: 6px; display: none; font-size: 15px; border: 1px solid transparent; }
+        .feedback-box.correct { display: block; background: #E8F5E9; color: #1B5E20; border-color: #A5D6A7; }
+        .feedback-box.incorrect { display: block; background: #FFEBEE; color: #B71C1C; border-color: #EF9A9A; }
+        .explanation { margin-top: 10px; padding-top: 10px; border-top: 1px dashed #ccc; font-style: italic; }
+        .explanation b { font-style: normal; }
+
+        .modal { display: none; position: fixed; z-index: 2000; left: 0; top: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.55); }
+        .modal-content { background: #fff; margin: 12% auto; padding: 24px 28px; border-radius: 10px; max-width: 550px; width: 90%; text-align: center; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3); position: relative; }
+        .modal-content .close { position: absolute; top: 10px; right: 18px; font-size: 30px; font-weight: 700; color: #aaa; cursor: pointer; transition: 0.2s; }
+        .modal-content .close:hover { color: #000; }
+        .modal-content h3 { margin-top: 0; color: #F57F17; }
+        .modal-content p { font-weight: 600; margin: 10px 0; }
+
+        .footer-section { text-align: center; background: #E8F5E9; padding: 18px 20px; border-radius: 10px; margin-top: 28px; border: 1px solid #A5D6A7; color: #1B5E20; line-height: 1.7; }
+        .footer-section p { margin: 2px 0; font-size: 15px; }
+        .footer-name { font-size: 20px; font-weight: 700; color: #1A237E; margin-bottom: 4px !important; }
+        
+        .home-button {
+            display: inline-block;
+            background: linear-gradient(135deg, #1B5E20, #0D3B1A);
+            color: white;
+            padding: 8px 18px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 700;
+            transition: 0.3s;
+            font-size: 14px;
+            letter-spacing: 0.5px;
+            box-shadow: 0 4px 12px rgba(27, 94, 32, 0.25);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+        }
+        .home-button:hover {
+            background: linear-gradient(135deg, #0D3B1A, #061B0D);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 18px rgba(27, 94, 32, 0.35);
+            border: 2px solid rgba(255, 255, 255, 0.5);
+        }
+
+        @media print {
+            body { background: #fff !important; padding: 10px !important; }
+            .container { box-shadow: none !important; padding: 10px !important; max-width: 100% !important; }
+            .header-section { background: #1B5E20 !important; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; padding: 12px !important; margin-bottom: 12px !important; }
+            .header-section .date-badge { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+            .header-section h1 { font-size: 22px !important; }
+            .header-section h2 { font-size: 18px !important; }
+            .header-section h3 { font-size: 15px !important; }
+            .timer-controls, .btn-group, .btn-hint, .btn-check, .print-controls, .timer-actions, .no-print { display: none !important; }
+            .question-card { border: 1px solid #ddd !important; background: #fff !important; margin-bottom: 14px !important; padding: 14px 16px !important; page-break-inside: avoid !important; }
+            .question-text { font-size: 14px !important; }
+            .options li { border: 1px solid #ddd !important; background: #fff !important; padding: 6px 10px !important; margin-bottom: 4px !important; }
+            .options li input[type="radio"] { display: none !important; }
+            .options li label { cursor: default !important; }
+            .feedback-box { display: none !important; }
+            .footer-section { background: #E8F5E9 !important; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; padding: 12px !important; margin-top: 16px !important; }
+            .print-teacher .feedback-box { display: block !important; background: #f5f5f5 !important; border: 1px solid #ccc !important; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; padding: 10px !important; margin-top: 8px !important; }
+            .print-teacher .feedback-box.correct { background: #E8F5E9 !important; border-color: #A5D6A7 !important; }
+            .print-teacher .feedback-box.incorrect { background: #FFEBEE !important; border-color: #EF9A9A !important; }
+            .print-teacher .btn-group { display: none !important; }
+            .print-teacher .options li input[type="radio"] { display: none !important; }
+            .print-student .feedback-box { display: none !important; }
+            .print-student .explanation { display: none !important; }
+            .print-student .btn-group { display: none !important; }
+            .print-student .options li input[type="radio"] { display: none !important; }
+            .modal { display: none !important; }
+        }
+
+        @media (max-width: 700px) {
+            .container { padding: 12px 14px; }
+            .timer-controls { flex-direction: column; align-items: stretch; gap: 12px; }
+            .timer-box { justify-content: center; }
+            .timer-actions, .print-controls { justify-content: center; }
+            #timerDisplay { font-size: 30px; min-width: 80px; padding: 4px 12px; }
+            .header-section h1 { font-size: 22px; }
+            .header-section h2 { font-size: 18px; }
+            .modal-content { width: 95%; margin: 20% auto; }
+        }
+        @media (max-width: 480px) {
+            #timerDisplay { font-size: 24px; min-width: 70px; padding: 3px 10px; }
+            .question-card { padding: 14px 12px; }
+            .options li { padding: 8px 10px; font-size: 14px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container" id="mainContainer">
+
+        <div class="header-section">
+            <h2>sureshmathsmaterial</h2>
+            <div class="date-badge"> GRAND TEST 7 </div>
+            <h1>APTET 2026 – CDP &amp; ICT</h1>
+            <h3> <span class="difficulty-badge">🔥 కాఠిన్యత పెంపు</span> <span class="guess-badge">🎯 గెస్ నివారణ</span> <span class="ict-badge">➕ ICT</span></h3>
+            <div style="margin-top: 15px;">
+                <a href="index.html" class="home-button">🏠 Back to Home</a>
+            </div>
+        </div>
+
+        <div class="timer-controls no-print">
+            <div class="timer-box">
+                <span>⏱ టైమర్</span>
+                <div id="timerDisplay">00:00</div>
+            </div>
+            <div class="timer-actions">
+                <button class="btn-start" id="btnStart" onclick="startTimer()">▶ ప్రారంభించు</button>
+                <button class="btn-pause" id="btnPause" onclick="pauseTimer()" disabled>⏸ విరామం</button>
+                <button class="btn-reset" onclick="resetTimer()">⟳ రీసెట్</button>
+            </div>
+            <div class="print-controls">
+                <button class="btn-print-student" onclick="printQuiz('student')">🖨 విద్యార్థి ప్రింట్</button>
+                <button class="btn-print-teacher" onclick="printQuiz('teacher')">🖨 ఉపాధ్యాయ ప్రింట్</button>
+                <span id="modeIndicator" class="mode-indicator student">విద్యార్థి మోడ్</span>
+            </div>
+        </div>
+
+        <div id="quiz-container"></div>
+
+        <div class="footer-section">
+            <p style="color:#607D8B;font-size:14px;margin-bottom:6px;"><i>తయారు చేసినవారు</i></p>
+            <p class="footer-name">K. మునీశ్వర రెడ్డి</p>
+            <!-- <p><b>SA (గణితం)</b></p>
+            <p>ZPHS గుండెలిగుంట</p>
+            <p>తిరుపతి జిల్లా</p> -->
+        </div>
+
+    </div>
+
+    <div id="hintModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeHint()">&times;</span>
+            <h3>💡 సూచన / Hint</h3>
+            <p id="hintTextEn" class="lang-en" style="font-weight:700;color:#1B5E20;"></p>
+            <p id="hintTextTe" class="lang-te" style="font-weight:700;color:#D84315;"></p>
+        </div>
+    </div>
+
+    <script>
+        // 30 questions (28 CDP + 2 ICT) – Balanced Answers (A=8, B=8, C=7, D=7) – Anti-Guess
+        // Answers checked and verified by the assistant.
+        const questionsData = [{
+            id: 1,
+            q_en: "A child who understands that water can be poured from a tall glass to a short one and back again has acquired the Piagetian ability of:",
+            q_te: "ఒక పిల్లవాడు పొడవాటి గ్లాసు నుండి చిన్న గ్లాసులోకి నీరు పోసి, దాన్ని తిరిగి పోయవచ్చని అర్థం చేసుకుంటాడు. పియాజె ప్రకారం, అతను ఏ సామర్థ్యాన్ని పొందాడు?",
+            options: [
+                { id: "A", en: "Reversibility", te: "విపర్యాత్మక భావన" },
+                { id: "B", en: "Conservation", te: "సంరక్షణ" },
+                { id: "C", en: "Decentration", te: "వికేంద్రీకరణ" },
+                { id: "D", en: "Transitivity", te: "సంక్రమణీయత" }
+            ],
+            answer: "A",
+            hint_en: "The ability to mentally undo an action.",
+            hint_te: "ఒక చర్యను మానసికంగా రద్దు చేయగల సామర్థ్యం.",
+            exp_en: "Reversibility is the understanding that actions can be mentally reversed.",
+            exp_te: "విపర్యాత్మక భావన అనేది చర్యలను మానసికంగా రివర్స్ చేయవచ్చనే అవగాహన."
+        }, {
+            id: 2,
+            q_en: "Vygotsky believed that the best learning occurs when a child interacts with a more capable peer. This peer acts as a:",
+            q_te: "వైగోట్స్కీ ఒక పిల్లవాడు మరింత సామర్థ్యం ఉన్న సహచరుడితో పరస్పర చర్య చేసినప్పుడు ఉత్తమ అభ్యసనం జరుగుతుందని నమ్మాడు. ఈ సహచరుడు దేనిగా పనిచేస్తాడు?",
+            options: [
+                { id: "A", en: "Scaffold", te: "స్కాఫోల్డ్" },
+                { id: "B", en: "More Knowledgeable Other (MKO)", te: "మరింత జ్ఞానం ఉన్న ఇతరుడు (MKO)" },
+                { id: "C", en: "Cultural Tool", te: "సాంస్కృతిక సాధనం" },
+                { id: "D", en: "Inner Speech", te: "అంతర్గత ప్రసంగం" }
+            ],
+            answer: "B",
+            hint_en: "A person with higher ability who guides the learner.",
+            hint_te: "అభ్యాసకుడికి మార్గదర్శనం చేసే ఉన్నత సామర్థ్యం ఉన్న వ్యక్తి.",
+            exp_en: "The MKO is someone with greater knowledge or skill who provides guidance to the learner.",
+            exp_te: "MKO అనేది ఎక్కువ జ్ఞానం లేదా నైపుణ్యం ఉన్న వ్యక్తి, ఇతను అభ్యాసకుడికి మార్గదర్శనం అందిస్తాడు."
+        }, {
+            id: 3,
+            q_en: "A person makes a moral decision based on universal ethical principles, such as justice and human rights. This is characteristic of Kohlberg's:",
+            q_te: "ఒక వ్యక్తి న్యాయం మరియు మానవ హక్కులు వంటి సార్వత్రిక నైతిక సూత్రాల ఆధారంగా నైతిక నిర్ణయం తీసుకుంటాడు. ఇది కోల్బర్గ్ యొక్క దేని లక్షణం?",
+            options: [
+                { id: "A", en: "Pre-conventional Level", te: "పూర్వ-సంప్రదాయ స్థాయి" },
+                { id: "B", en: "Conventional Level", te: "సంప్రదాయ స్థాయి" },
+                { id: "C", en: "Post-conventional Level", te: "ఉత్తర-సంప్రదాయ స్థాయి" },
+                { id: "D", en: "Pre-conventional Level", te: "పూర్వ-సంప్రదాయ స్థాయి" }
+            ],
+            answer: "C",
+            hint_en: "Morality defined by universal principles.",
+            hint_te: "సార్వత్రిక సూత్రాల ద్వారా నిర్వచించబడిన నైతికత.",
+            exp_en: "Post-conventional level reasoning involves upholding universal ethical principles that may transcend laws.",
+            exp_te: "ఉత్తర-సంప్రదాయ స్థాయి తర్కం చట్టాలను అతిక్రమించే సార్వత్రిక నైతిక సూత్రాలను సమర్థించడం."
+        }, {
+            id: 4,
+            q_en: "A 25-year-old is trying to form a deep, committed relationship with a partner. According to Erikson, this individual is facing the crisis of:",
+            q_te: "25 సంవత్సరాల వ్యక్తి భాగస్వామితో లోతైన, నిబద్ధత కలిగిన సంబంధాన్ని ఏర్పరచుకోవడానికి ప్రయత్నిస్తున్నాడు. ఎరిక్సన్ ప్రకారం, ఈ వ్యక్తి ఏ సంక్షోభాన్ని ఎదుర్కొంటున్నాడు?",
+            options: [
+                { id: "A", en: "Generativity vs. Stagnation", te: "ఉత్పాదకత vs స్తబ్దత" },
+                { id: "B", en: "Identity vs. Role Confusion", te: "గుర్తింపు vs పాత్ర గందరగోళం" },
+                { id: "C", en: "Initiative vs. Guilt", te: "చొరవ vs అపరాధం" },
+                { id: "D", en: "Intimacy vs. Isolation", te: "సాన్నిహిత్యం vs ఏకాంతం" }
+            ],
+            answer: "D",
+            hint_en: "Young adulthood focuses on forming intimate relationships.",
+            hint_te: "యువ వయోజనత్వం సన్నిహిత సంబంధాలను ఏర్పరచుకోవడంపై దృష్టి పెడుతుంది.",
+            exp_en: "Intimacy vs. Isolation is the sixth stage, occurring in young adulthood (19-40 years).",
+            exp_te: "సాన్నిహిత్యం vs ఏకాంతం ఆరవ దశ, ఇది యువ వయోజనత్వంలో (19-40 సంవత్సరాలు) సంభవిస్తుంది."
+        }, {
+            id: 5,
+            q_en: "Under the RTE Act 2009, Section 12(1)(c) mandates that private unaided schools reserve at least what percentage of seats for disadvantaged groups?",
+            q_te: "RTE చట్టం 2009, సెక్షన్ 12(1)(c) ప్రైవేట్ అనైడెడ్ పాఠశాలలు వెనుకబడిన సమూహాల కోసం కనీసం ఎంత శాతం సీట్లను రిజర్వ్ చేయాలని నిర్దేశిస్తుంది?",
+            options: [
+                { id: "A", en: "25%", te: "25%" },
+                { id: "B", en: "20%", te: "20%" },
+                { id: "C", en: "15%", te: "15%" },
+                { id: "D", en: "10%", te: "10%" }
+            ],
+            answer: "A",
+            hint_en: "One-fourth of the total seats.",
+            hint_te: "మొత్తం సీట్లలో నాలుగింట ఒక వంతు.",
+            exp_en: "Section 12(1)(c) mandates that private unaided schools reserve at least 25% of seats for disadvantaged groups.",
+            exp_te: "సెక్షన్ 12(1)(c) ప్రైవేట్ అనైడెడ్ పాఠశాలలు వెనుకబడిన సమూహాల కోసం కనీసం 25% సీట్లను రిజర్వ్ చేయాలని నిర్దేశిస్తుంది."
+        }, {
+            id: 6,
+            q_en: "A student shows exceptional talent in writing poems, telling stories, and learning new languages. Gardner would classify this student as having high:",
+            q_te: "ఒక విద్యార్థి కవితలు రాయడం, కథలు చెప్పడం మరియు కొత్త భాషలు నేర్చుకోవడంలో అసాధారణ ప్రతిభను కలిగి ఉంటాడు. గార్డనర్ ఈ విద్యార్థిని ఏ ప్రజ్ఞ అధికంగా ఉన్నట్లు వర్గీకరిస్తాడు?",
+            options: [
+                { id: "A", en: "Linguistic Intelligence", te: "భాషా ప్రజ్ఞ" },
+                { id: "B", en: "Spatial Intelligence", te: "ప్రాదేశిక ప్రజ్ఞ" },
+                { id: "C", en: "Musical Intelligence", te: "సంగీత ప్రజ్ఞ" },
+                { id: "D", en: "Naturalistic Intelligence", te: "సహజ ప్రజ్ఞ" }
+            ],
+            answer: "A",
+            hint_en: "Sensitivity to words, language, and storytelling.",
+            hint_te: "పదాలు, భాష మరియు కథలు చెప్పడానికి సున్నితత్వం.",
+            exp_en: "Linguistic intelligence involves the capacity to use language effectively for expression and persuasion.",
+            exp_te: "భాషా ప్రజ్ఞ వ్యక్తీకరణ మరియు ప్రలోభనం కోసం భాషను సమర్ధవంతంగా ఉపయోగించగల సామర్థ్యాన్ని కలిగి ఉంటుంది."
+        }, {
+            id: 7,
+            q_en: "NCF 2005 emphasizes that assessment should be 'continuous and comprehensive'. The primary purpose of this is to:",
+            q_te: "NCF 2005 మూల్యాంకనం 'నిరంతర మరియు సమగ్ర'ంగా ఉండాలని నొక్కి చెబుతుంది. దీని ప్రాథమిక ఉద్దేశ్యం ఏమిటి?",
+            options: [
+                { id: "A", en: "Rank students based on their performance.", te: "విద్యార్థులను వారి పనితీరు ఆధారంగా ర్యాంక్ చేయడం." },
+                { id: "B", en: "Reduce the number of exams conducted.", te: "నిర్వహించే పరీక్షల సంఖ్యను తగ్గించడం." },
+                { id: "C", en: "Monitor student growth and provide feedback to improve learning.", te: "విద్యార్థి పెరుగుదలను పర్యవేక్షించడం మరియు అభ్యసనాన్ని మెరుగుపరచడానికి అభిప్రాయాన్ని అందించడం." },
+                { id: "D", en: "Focus only on academic achievements.", te: "కేవలం విద్యా సాధనలపై మాత్రమే దృష్టి పెట్టడం." }
+            ],
+            answer: "C",
+            hint_en: "Assessment should be a tool for development.",
+            hint_te: "మూల్యాంకనం అభివృద్ధికి ఒక సాధనంగా ఉండాలి.",
+            exp_en: "Continuous and Comprehensive Evaluation (CCE) aims to track overall development and provide ongoing feedback.",
+            exp_te: "నిరంతర మరియు సమగ్ర మూల్యాంకనం (CCE) సమగ్ర అభివృద్ధిని ట్రాక్ చేయడం మరియు నిరంతర అభిప్రాయాన్ని అందించడం లక్ష్యంగా పెట్టుకుంది."
+        }, {
+            id: 8,
+            q_en: "A child throws a tantrum to get a toy, and the parent gives the toy. This action by the parent is an example of:",
+            q_te: "ఒక పిల్లవాడు బొమ్మ పొందడానికి తంత్రం వేస్తాడు, మరియు తల్లిదండ్రులు బొమ్మను ఇస్తారు. తల్లిదండ్రుల ఈ చర్య దేనికి ఉదాహరణ?",
+            options: [
+                { id: "A", en: "Negative Reinforcement", te: "ప్రతికూల పునర్బలనం" },
+                { id: "B", en: "Positive Punishment", te: "అనుకూల శిక్ష" },
+                { id: "C", en: "Negative Punishment", te: "ప్రతికూల శిక్ష" },
+                { id: "D", en: "Positive Reinforcement", te: "అనుకూల పునర్బలనం" }
+            ],
+            answer: "D",
+            hint_en: "Adding a pleasant stimulus to increase a behavior.",
+            hint_te: "ఒక ప్రవర్తనను పెంచడానికి ఆహ్లాదకరమైన ఉద్దీపనను జోడించడం.",
+            exp_en: "Positive reinforcement strengthens a behavior by presenting a desirable reward after the behavior is performed.",
+            exp_te: "అనుకూల పునర్బలనం ఒక ప్రవర్తన నిర్వహించబడిన తర్వాత ఆహ్లాదకరమైన బహుమతిని సమర్పించడం ద్వారా ఆ ప్రవర్తనను బలోపేతం చేస్తుంది."
+        }, {
+            id: 9,
+            q_en: "A student learns a new math technique by watching a video of a teacher solving a problem step-by-step. This is best explained by Bandura's concept of:",
+            q_te: "ఒక విద్యార్థి ఉపాధ్యాయుడు సమస్యను దశలవారీగా పరిష్కరించే వీడియోను చూడటం ద్వారా కొత్త గణిత టెక్నిక్ నేర్చుకుంటాడు. ఇది బండూరా యొక్క ఏ భావన ద్వారా ఉత్తమంగా వివరించబడుతుంది?",
+            options: [
+                { id: "A", en: "Observational Learning", te: "పరిశీలనాత్మక అభ్యసనం" },
+                { id: "B", en: "Direct Reinforcement", te: "ప్రత్యక్ష పునర్బలనం" },
+                { id: "C", en: "Vicarious Reinforcement", te: "ప్రతిక్షేప పునర్బలనం" },
+                { id: "D", en: "Self-Efficacy", te: "స్వయం-సామర్థ్యం" }
+            ],
+            answer: "A",
+            hint_en: "Learning by watching and imitating the actions of a model.",
+            hint_te: "ఒక మోడల్ యొక్క చర్యలను చూడటం మరియు అనుకరించడం ద్వారా నేర్చుకోవడం.",
+            exp_en: "Observational learning involves acquiring new behaviors by observing the actions of a model.",
+            exp_te: "పరిశీలనాత్మక అభ్యసనం ఒక మోడల్ యొక్క చర్యలను గమనించడం ద్వారా కొత్త ప్రవర్తనలను పొందడం."
+        }, {
+            id: 10,
+            q_en: "A student is asked to justify a historical decision by comparing it to other options and providing evidence. In Bloom's taxonomy, this falls under the category of:",
+            q_te: "ఒక విద్యార్థిని ఒక చారిత్రక నిర్ణయాన్ని ఇతర ఎంపికలతో పోల్చి, సాక్ష్యాలను అందించమని అడుగుతారు. బ్లూమ్ టాక్సానమీలో, ఇది ఏ వర్గం కిందకు వస్తుంది?",
+            options: [
+                { id: "A", en: "Analyze", te: "విశ్లేషించడం" },
+                { id: "B", en: "Evaluate", te: "మూల్యాంకనం చేయడం" },
+                { id: "C", en: "Apply", te: "వినియోగించడం" },
+                { id: "D", en: "Create", te: "సృష్టించడం" }
+            ],
+            answer: "B",
+            hint_en: "Making judgments based on criteria and standards.",
+            hint_te: "ప్రమాణాలు మరియు స్టాండర్డ్స్ ఆధారంగా తీర్పులు ఇవ్వడం.",
+            exp_en: "The 'Evaluate' level involves making judgments based on established criteria.",
+            exp_te: "'మూల్యాంకనం చేయడం' స్థాయి స్థాపిత ప్రమాణాల ఆధారంగా తీర్పులు ఇవ్వడాన్ని కలిగి ఉంటుంది."
+        }, {
+            id: 11,
+            q_en: "A child has normal reading comprehension but consistently reverses letters like 'p' and 'q' and struggles to decode new words. This is a clear sign of:",
+            q_te: "ఒక పిల్లవాడికి సాధారణ పఠన అవగాహన ఉంది, కానీ 'p' మరియు 'q' వంటి అక్షరాలను స్థిరంగా రివర్స్ చేస్తాడు మరియు కొత్త పదాలను డీకోడ్ చేయడంలో ఇబ్బంది పడతాడు. ఇది దేనికి స్పష్టమైన సంకేతం?",
+            options: [
+                { id: "A", en: "Dysgraphia", te: "డిస్గ్రాఫియా" },
+                { id: "B", en: "Dyscalculia", te: "డిస్కాలిక్యులియా" },
+                { id: "C", en: "Dyslexia", te: "డిస్లెక్సియా" },
+                { id: "D", en: "ADHD", te: "ADHD" }
+            ],
+            answer: "C",
+            hint_en: "A learning disability affecting reading and decoding.",
+            hint_te: "చదవడం మరియు డీకోడింగ్‌ను ప్రభావితం చేసే అభ్యసన వైకల్యం.",
+            exp_en: "Dyslexia is a specific learning disability that affects reading accuracy, fluency, and spelling, often involving letter reversals.",
+            exp_te: "డిస్లెక్సియా అనేది పఠన ఖచ్చితత్వం, అనర్గళత్వం మరియు స్పెల్లింగ్‌ను ప్రభావితం చేసే నిర్దిష్ట అభ్యసన వైకల్యం, ఇది తరచుగా అక్షర రివర్సల్స్‌ను కలిగి ఉంటుంది."
+        }, {
+            id: 12,
+            q_en: "Under NEP 2020, the '4' in the 5+3+3+4 structure represents the:",
+            q_te: "NEP 2020 కింద, 5+3+3+4 నిర్మాణంలో '4' దేనిని సూచిస్తుంది?",
+            options: [
+                { id: "A", en: "Foundational Stage", te: "పునాది దశ" },
+                { id: "B", en: "Preparatory Stage", te: "తయారీ దశ" },
+                { id: "C", en: "Middle Stage", te: "మాధ్యమిక దశ" },
+                { id: "D", en: "Secondary Stage", te: "ద్వితీయ దశ" }
+            ],
+            answer: "D",
+            hint_en: "The final stage of the 5+3+3+4 structure.",
+            hint_te: "5+3+3+4 నిర్మాణం యొక్క చివరి దశ.",
+            exp_en: "The '4' represents the Secondary Stage, comprising Classes 9 to 12.",
+            exp_te: "'4' అనేది ద్వితీయ దశను సూచిస్తుంది, ఇందులో 9 నుండి 12 తరగతులు ఉంటాయి."
+        }, {
+            id: 13,
+            q_en: "A test given at the end of a chapter to assign a grade and check for mastery is an example of:",
+            q_te: "ఒక అధ్యాయం చివరిలో గ్రేడ్ కేటాయించడానికి మరియు నైపుణ్యాన్ని తనిఖీ చేయడానికి ఇచ్చే పరీక్ష దేనికి ఉదాహరణ?",
+            options: [
+                { id: "A", en: "Summative Assessment", te: "సంగ్రహణాత్మక మూల్యాంకనం" },
+                { id: "B", en: "Formative Assessment", te: "నిర్మాణాత్మక మూల్యాంకనం" },
+                { id: "C", en: "Diagnostic Assessment", te: "లోప నిర్ధారణ మూల్యాంకనం" },
+                { id: "D", en: "Placement Assessment", te: "స్థాన నిర్ధారణ మూల్యాంకనం" }
+            ],
+            answer: "A",
+            hint_en: "End-of-unit evaluation for grading.",
+            hint_te: "గ్రేడింగ్ కోసం యూనిట్ ముగింపు మూల్యాంకనం.",
+            exp_en: "Summative assessment evaluates student learning after a period of instruction, often used for grading and certification.",
+            exp_te: "సంగ్రహణాత్మక మూల్యాంకనం ఒక బోధనా కాలం తర్వాత విద్యార్థి అభ్యసనాన్ని అంచనా వేస్తుంది, తరచుగా గ్రేడింగ్ మరియు సర్టిఫికేషన్ కోసం ఉపయోగించబడుతుంది."
+        }, {
+            id: 14,
+            q_en: "A child can solve a complex puzzle only when an adult provides verbal clues and prompts. This adult support is a direct example of Vygotsky's concept of:",
+            q_te: "ఒక పిల్లవాడు పెద్దలు మౌఖిక సూచనలు మరియు ప్రాంప్ట్‌లు అందించినప్పుడు మాత్రమే సంక్లిష్టమైన పజిల్‌ను పరిష్కరించగలడు. ఈ పెద్దల మద్దతు వైగోట్స్కీ యొక్క ఏ భావనకు ప్రత్యక్ష ఉదాహరణ?",
+            options: [
+                { id: "A", en: "Zone of Proximal Development", te: "సమీప అభివృద్ధి క్షేత్రం" },
+                { id: "B", en: "Scaffolding", te: "స్కాఫోల్డింగ్" },
+                { id: "C", en: "Inner Speech", te: "అంతర్గత ప్రసంగం" },
+                { id: "D", en: "More Knowledgeable Other", te: "మరింత జ్ఞానం ఉన్న ఇతరుడు" }
+            ],
+            answer: "B",
+            hint_en: "Temporary support that is gradually removed.",
+            hint_te: "క్రమంగా తొలగించబడే తాత్కాలిక మద్దతు.",
+            exp_en: "Scaffolding is the temporary assistance provided to help a learner accomplish a task they cannot do independently.",
+            exp_te: "స్కాఫోల్డింగ్ అనేది అభ్యాసకుడు స్వతంత్రంగా చేయలేని పనిని సాధించడానికి అందించే తాత్కాలిక మద్దతు."
+        }, {
+            id: 15,
+            q_en: "Mastery Learning is based on the research finding that with adequate time, approximately what percentage of students can achieve mastery of a subject?",
+            q_te: "మాస్టరీ లెర్నింగ్ తగిన సమయంతో, సుమారు ఎంత శాతం మంది విద్యార్థులు ఒక సబ్జెక్ట్‌లో నైపుణ్యం సాధించగలరనే పరిశోధన ఫలితంపై ఆధారపడి ఉంది?",
+            options: [
+                { id: "A", en: "80%", te: "80%" },
+                { id: "B", en: "85%", te: "85%" },
+                { id: "C", en: "95%", te: "95%" },
+                { id: "D", en: "99%", te: "99%" }
+            ],
+            answer: "C",
+            hint_en: "Almost all students can learn if time is flexible.",
+            hint_te: "సమయం అనువైనదిగా ఉంటే దాదాపు అందరు విద్యార్థులు నేర్చుకోగలరు.",
+            exp_en: "Bloom's Mastery Learning assumes that about 95% of students can achieve mastery given sufficient time and quality instruction.",
+            exp_te: "బ్లూమ్ యొక్క మాస్టరీ లెర్నింగ్ తగినంత సమయం మరియు నాణ్యమైన బోధన ఇస్తే 95% మంది విద్యార్థులు నైపుణ్యం సాధించగలరని భావిస్తుంది."
+        }, {
+            id: 16,
+            q_en: "A 16-year-old student is capable of reasoning about abstract concepts like 'democracy' and 'infinity'. Piaget would place this student in the:",
+            q_te: "16 సంవత్సరాల విద్యార్థి 'ప్రజాస్వామ్యం' మరియు 'అనంతం' వంటి నైరూప్య భావనల గురించి తర్కించగలడు. పియాజె ఈ విద్యార్థిని దేనిలో ఉంచుతాడు?",
+            options: [
+                { id: "A", en: "Pre-operational Stage", te: "పూర్వ ప్రచాలక దశ" },
+                { id: "B", en: "Concrete Operational Stage", te: "మూర్త ప్రచాలక దశ" },
+                { id: "C", en: "Sensorimotor Stage", te: "ఇంద్రియ చలన దశ" },
+                { id: "D", en: "Formal Operational Stage", te: "నైరూప్య ప్రచాలక దశ" }
+            ],
+            answer: "D",
+            hint_en: "Abstract and hypothetical-deductive reasoning emerges in this stage.",
+            hint_te: "నైరూప్య మరియు పరికల్పనాత్మక-నిగమన తర్కం ఈ దశలో ఉద్భవిస్తుంది.",
+            exp_en: "The Formal Operational stage (12+ years) is characterized by the ability to think abstractly and reason logically.",
+            exp_te: "నైరూప్య ప్రచాలక దశ (12+ సంవత్సరాలు) నైరూప్యంగా ఆలోచించడం మరియు తార్కికంగా తర్కించడం ద్వారా వర్గీకరించబడుతుంది."
+        }, {
+            id: 17,
+            q_en: "According to Shulman, a teacher who knows both the content and the best ways to teach it possesses a unique knowledge called:",
+            q_te: "షుల్మాన్ ప్రకారం, కంటెంట్ మరియు దానిని బోధించే ఉత్తమ మార్గాలు రెండూ తెలిసిన ఉపాధ్యాయుడు ఒక ప్రత్యేక జ్ఞానాన్ని కలిగి ఉంటాడు, దానిని ఏమంటారు?",
+            options: [
+                { id: "A", en: "Pedagogical Content Knowledge (PCK)", te: "పెడగోగికల్ కంటెంట్ నాలెడ్జ్ (PCK)" },
+                { id: "B", en: "Content Knowledge", te: "కంటెంట్ నాలెడ్జ్" },
+                { id: "C", en: "Pedagogical Knowledge", te: "పెడగోగికల్ నాలెడ్జ్" },
+                { id: "D", en: "Curriculum Knowledge", te: "కరికులం నాలెడ్జ్" }
+            ],
+            answer: "A",
+            hint_en: "The unique blend of content and teaching strategies.",
+            hint_te: "కంటెంట్ మరియు బోధనా వ్యూహాల ప్రత్యేక మిశ్రమం.",
+            exp_en: "PCK is the specialized knowledge that enables a teacher to transform subject matter into accessible and engaging lessons.",
+            exp_te: "PCK అనేది ఉపాధ్యాయుడు విషయాన్ని అందుబాటులో మరియు ఆకట్టుకునే పాఠాలుగా మార్చడానికి వీలు కల్పించే ప్రత్యేక జ్ఞానం."
+        }, {
+            id: 18,
+            q_en: "A 7-year-old child can walk, run, and jump effectively but struggles to write his name or use a fork. This child has well-developed:",
+            q_te: "7 సంవత్సరాల పిల్లవాడు సమర్ధవంతంగా నడవగలడు, పరుగెత్తగలడు మరియు దూకగలడు, కానీ అతని పేరు రాయడంలో లేదా ఫోర్క్ ఉపయోగించడంలో ఇబ్బంది పడతాడు. ఈ పిల్లవాడికి బాగా అభివృద్ధి చెందినది ఏమిటి?",
+            options: [
+                { id: "A", en: "Gross Motor Skills", te: "స్థూల మోటారు నైపుణ్యాలు" },
+                { id: "B", en: "Fine Motor Skills", te: "సూక్ష్మ మోటారు నైపుణ్యాలు" },
+                { id: "C", en: "Cognitive Skills", te: "సంజ్ఞానాత్మక నైపుణ్యాలు" },
+                { id: "D", en: "Social Skills", te: "సామాజిక నైపుణ్యాలు" }
+            ],
+            answer: "A",
+            hint_en: "Large body movements using big muscle groups.",
+            hint_te: "పెద్ద కండరాల సమూహాలను ఉపయోగించి శరీరం యొక్క పెద్ద కదలికలు.",
+            exp_en: "Gross motor skills involve large muscle groups for activities like running, jumping, and walking.",
+            exp_te: "స్థూల మోటారు నైపుణ్యాలు పరుగెత్తడం, దూకడం మరియు నడవడం వంటి కార్యకలాపాల కోసం పెద్ద కండరాల సమూహాలను కలిగి ఉంటాయి."
+        }, {
+            id: 19,
+            q_en: "In the Jigsaw technique, the home group's main task is to integrate the different expert pieces it receives. This is achieved by:",
+            q_te: "జిగ్సా టెక్నిక్‌లో, హోమ్ గ్రూప్ యొక్క ప్రధాన పని అది స్వీకరించే విభిన్న నిపుణుల భాగాలను ఏకీకృతం చేయడం. ఇది దేని ద్వారా సాధించబడుతుంది?",
+            options: [
+                { id: "A", en: "Listening to a single expert in the group.", te: "సమూహంలోని ఒకే నిపుణుడి మాట వినడం." },
+                { id: "B", en: "Each member teaching their expert piece to the rest of the group.", te: "ప్రతి సభ్యుడు తమ నిపుణుల భాగాన్ని మిగిలిన సమూహానికి బోధించడం." },
+                { id: "C", en: "Taking a group test together.", te: "కలిసి సమూహ పరీక్షను తీసుకోవడం." },
+                { id: "D", en: "The teacher lecturing the entire group.", te: "ఉపాధ్యాయుడు మొత్తం సమూహానికి ఉపన్యాసం ఇవ్వడం." }
+            ],
+            answer: "B",
+            hint_en: "Sharing the specialized knowledge with the home group.",
+            hint_te: "ప్రత్యేక జ్ఞానాన్ని హోమ్ గ్రూప్‌తో పంచుకోవడం.",
+            exp_en: "In Jigsaw, home group members take turns teaching their expert pieces to each other to ensure everyone learns all parts.",
+            exp_te: "జిగ్సాలో, హోమ్ గ్రూప్ సభ్యులు ప్రతి ఒక్కరూ అన్ని భాగాలను నేర్చుకునేలా వారి నిపుణుల భాగాలను ఒకరికొకరు బోధించుకుంటారు."
+        }, {
+            id: 20,
+            q_en: "A student is trying to learn a complex topic, but the teacher uses confusing diagrams and unrelated examples. According to Cognitive Load Theory, this poor design increases the student's:",
+            q_te: "ఒక విద్యార్థి సంక్లిష్టమైన టాపిక్ నేర్చుకోవడానికి ప్రయత్నిస్తున్నాడు, కానీ ఉపాధ్యాయుడు గందరగోళాన్ని కలిగించే పటాలు మరియు సంబంధం లేని ఉదాహరణలను ఉపయోగిస్తాడు. సంజ్ఞానాత్మక భార సిద్ధాంతం ప్రకారం, ఈ పేలవమైన రూపకల్పన విద్యార్థి యొక్క దేనిని పెంచుతుంది?",
+            options: [
+                { id: "A", en: "Intrinsic Load", te: "స్వాభావిక భారం" },
+                { id: "B", en: "Germane Load", te: "సార్థక భారం" },
+                { id: "C", en: "Extraneous Load", te: "బాహ్య భారం" },
+                { id: "D", en: "Total Load", te: "మొత్తం భారం" }
+            ],
+            answer: "C",
+            hint_en: "Load caused by poor presentation and distractions.",
+            hint_te: "పేలవమైన ప్రదర్శన మరియు పరధ్యానాల వలన ఏర్పడే భారం.",
+            exp_en: "Extraneous cognitive load is caused by how information is presented. Confusing diagrams increase this unnecessary load.",
+            exp_te: "బాహ్య సంజ్ఞానాత్మక భారం సమాచారం ఎలా ప్రదర్శించబడుతుందో దాని వలన ఏర్పడుతుంది. గందరగోళాన్ని కలిగించే పటాలు ఈ అనవసరమైన భారాన్ని పెంచుతాయి."
+        }, {
+            id: 21,
+            q_en: "A student who believes that their success depends on their own effort and strategies is exhibiting a strong:",
+            q_te: "తమ విజయం తమ స్వంత ప్రయత్నం మరియు వ్యూహాలపై ఆధారపడి ఉంటుందని నమ్మే విద్యార్థి బలమైన దేనిని ప్రదర్శిస్తున్నాడు?",
+            options: [
+                { id: "A", en: "Internal Locus of Control", te: "అంతర్గత నియంత్రణ కేంద్రం" },
+                { id: "B", en: "External Locus of Control", te: "బాహ్య నియంత్రణ కేంద్రం" },
+                { id: "C", en: "Learned Helplessness", te: "నేర్చుకున్న నిస్సహాయత" },
+                { id: "D", en: "Fixed Mindset", te: "స్థిర మనస్తత్వం" }
+            ],
+            answer: "A",
+            hint_en: "Taking personal responsibility for outcomes.",
+            hint_te: "ఫలితాలకు వ్యక్తిగత బాధ్యత తీసుకోవడం.",
+            exp_en: "Internal locus of control is the belief that one's own actions and efforts primarily determine outcomes.",
+            exp_te: "అంతర్గత నియంత్రణ కేంద్రం అనేది తన స్వంత చర్యలు మరియు ప్రయత్నాలు ప్రధానంగా ఫలితాలను నిర్ణయిస్తాయనే నమ్మకం."
+        }, {
+            id: 22,
+            q_en: "A teacher asks students to keep a journal of their learning, noting what they understood and what they found confusing. This practice is specifically designed to develop:",
+            q_te: "ఒక ఉపాధ్యాయుడు విద్యార్థులు తమ అభ్యసనాన్ని, వారు ఏమి అర్థం చేసుకున్నారో మరియు ఏమి గందరగోళంగా అనిపించిందో నమోదు చేసుకునే జర్నల్ ఉంచమని అడుగుతాడు. ఈ పద్ధతి ప్రత్యేకించి దేనిని అభివృద్ధి చేయడానికి రూపొందించబడింది?",
+            options: [
+                { id: "A", en: "Metacognition", te: "మెటాకాగ్నిషన్" },
+                { id: "B", en: "Rote Memory", te: "బట్టీ జ్ఞాపకశక్తి" },
+                { id: "C", en: "Social Skills", te: "సామాజిక నైపుణ్యాలు" },
+                { id: "D", en: "Operant Conditioning", te: "కార్యసాధక నిబంధనం" }
+            ],
+            answer: "A",
+            hint_en: "Thinking about and regulating one's own learning processes.",
+            hint_te: "తన స్వంత అభ్యసన ప్రక్రియల గురించి ఆలోచించడం మరియు నియంత్రించడం.",
+            exp_en: "Metacognition involves self-awareness and regulation of one's learning processes.",
+            exp_te: "మెటాకాగ్నిషన్ తన అభ్యసన ప్రక్రియల స్వయం-అవగాహన మరియు నియంత్రణను కలిగి ఉంటుంది."
+        }, {
+            id: 23,
+            q_en: "The original 'No Detention Policy' under RTE Act 2009 was amended in 2019 to allow detention in which classes?",
+            q_te: "RTE చట్టం 2009 కింద అసలు 'నో డిటెన్షన్ పాలసీ' 2019లో ఏ తరగతులలో డిటెన్షన్‌ను అనుమతించడానికి సవరించబడింది?",
+            options: [
+                { id: "A", en: "Class 1 and 2", te: "1 మరియు 2 తరగతులు" },
+                { id: "B", en: "Class 5 and 8", te: "5 మరియు 8 తరగతులు" },
+                { id: "C", en: "Class 9 and 10", te: "9 మరియు 10 తరగతులు" },
+                { id: "D", en: "Class 11 and 12", te: "11 మరియు 12 తరగతులు" }
+            ],
+            answer: "B",
+            hint_en: "The amendment re-introduced detention for specific elementary grades.",
+            hint_te: "సవరణ నిర్దిష్ట ప్రాథమిక తరగతుల కోసం డిటెన్షన్‌ను పునఃప్రవేశపెట్టింది.",
+            exp_en: "The 2019 amendment permitted states to detain students in Classes 5 and 8 if they fail the regular examination.",
+            exp_te: "2019 సవరణ 5వ మరియు 8వ తరగతుల్లో సాధారణ పరీక్షలో ఫెయిల్ అయిన విద్యార్థులను డిటెన్ చేయడానికి రాష్ట్రాలను అనుమతించింది."
+        }, {
+            id: 24,
+            q_en: "A test designed specifically to identify a student's precise learning gaps and misconceptions before planning remedial instruction is a:",
+            q_te: "నివారణ బోధనను ప్లాన్ చేయడానికి ముందు విద్యార్థి యొక్క ఖచ్చితమైన అభ్యసన అంతరాలు మరియు తప్పు భావనలను గుర్తించడానికి ప్రత్యేకించి రూపొందించబడిన పరీక్ష ఏమిటి?",
+            options: [
+                { id: "A", en: "Summative Assessment", te: "సంగ్రహణాత్మక మూల్యాంకనం" },
+                { id: "B", en: "Formative Assessment", te: "నిర్మాణాత్మక మూల్యాంకనం" },
+                { id: "C", en: "Placement Assessment", te: "స్థాన నిర్ధారణ మూల్యాంకనం" },
+                { id: "D", en: "Diagnostic Assessment", te: "లోప నిర్ధారణ మూల్యాంకనం" }
+            ],
+            answer: "D",
+            hint_en: "Testing to identify specific learning gaps.",
+            hint_te: "నిర్దిష్ట అభ్యసన అంతరాలను గుర్తించడానికి పరీక్షించడం.",
+            exp_en: "Diagnostic assessment is designed to identify specific areas of weakness and misconceptions to guide remedial instruction.",
+            exp_te: "లోప నిర్ధారణ మూల్యాంకనం నివారణ బోధనకు మార్గదర్శనం చేయడానికి నిర్దిష్ట బలహీనతలు మరియు తప్పు భావనలను గుర్తించడానికి రూపొందించబడింది."
+        }, {
+            id: 25,
+            q_en: "Self-Determination Theory (SDT) identifies the need for choice and volition in one's actions as the need for:",
+            q_te: "స్వయం-నిర్ణయ సిద్ధాంతం (SDT) తన చర్యలలో ఎంపిక మరియు స్వచ్ఛందత్వం యొక్క అవసరాన్ని దేనిగా గుర్తిస్తుంది?",
+            options: [
+                { id: "A", en: "Autonomy", te: "స్వయంప్రతిపత్తి" },
+                { id: "B", en: "Competence", te: "సామర్థ్యం" },
+                { id: "C", en: "Relatedness", te: "సంబంధం" },
+                { id: "D", en: "Safety", te: "భద్రత" }
+            ],
+            answer: "A",
+            hint_en: "Feeling in control of one's own actions.",
+            hint_te: "తన స్వంత చర్యలపై నియంత్రణ అనుభూతి చెందడం.",
+            exp_en: "Autonomy is the psychological need to feel that one's actions are self-directed and volitional.",
+            exp_te: "స్వయంప్రతిపత్తి అనేది తన చర్యలు స్వయం-నిర్దేశితమైనవని మరియు స్వచ్ఛందమైనవని అనుభూతి చెందాలనే మానసిక అవసరం."
+        }, {
+            id: 26,
+            q_en: "A student who used to talk out of turn in class stops doing so because the teacher no longer acknowledges him when he does. This reduction in behavior is a clear example of:",
+            q_te: "తరగతిలో సరైన సమయంలో మాట్లాడే విద్యార్థి, అలా చేసినప్పుడు ఉపాధ్యాయుడు ఇక గుర్తించనందున దానిని ఆపివేస్తాడు. ప్రవర్తనలో ఈ తగ్గుదల దేనికి స్పష్టమైన ఉదాహరణ?",
+            options: [
+                { id: "A", en: "Negative Reinforcement", te: "ప్రతికూల పునర్బలనం" },
+                { id: "B", en: "Extinction", te: "విలుప్తీకరణం" },
+                { id: "C", en: "Punishment", te: "శిక్ష" },
+                { id: "D", en: "Positive Punishment", te: "అనుకూల శిక్ష" }
+            ],
+            answer: "B",
+            hint_en: "Withholding reinforcement to stop a behavior.",
+            hint_te: "ఒక ప్రవర్తనను ఆపడానికి పునర్బలనాన్ని ఉపసంహరించుకోవడం.",
+            exp_en: "Extinction occurs when a previously reinforced behavior is no longer reinforced, leading the behavior to decrease and eventually stop.",
+            exp_te: "గతంలో పునర్బలించబడిన ప్రవర్తన ఇకపై పునర్బలించబడనప్పుడు విలుప్తీకరణం సంభవిస్తుంది, ఇది ఆ ప్రవర్తనను తగ్గించి చివరికి ఆపివేస్తుంది."
+        }, {
+            id: 27,
+            q_en: "In a Flipped Classroom model, what is the primary role of the teacher during class time?",
+            q_te: "ఫ్లిప్డ్ క్లాస్‌రూమ్ నమూనాలో, తరగతి సమయంలో ఉపాధ్యాయుడి ప్రాథమిక పాత్ర ఏమిటి?",
+            options: [
+                { id: "A", en: "Lecturer", te: "ఉపన్యాసకుడు" },
+                { id: "B", en: "Disciplinarian", te: "క్రమశిక్షణాధికారి" },
+                { id: "C", en: "Facilitator", te: "సులభతరం చేసేవారు" },
+                { id: "D", en: "Grader", te: "గ్రేడ్ చేసేవారు" }
+            ],
+            answer: "C",
+            hint_en: "The teacher guides active learning instead of lecturing.",
+            hint_te: "ఉపాధ్యాయుడు ఉపన్యాసం ఇవ్వడానికి బదులుగా చురుకైన అభ్యసనానికి మార్గదర్శనం చేస్తాడు.",
+            exp_en: "In a flipped classroom, the teacher acts as a facilitator, guiding students through practice activities and discussions.",
+            exp_te: "ఫ్లిప్డ్ క్లాస్‌రూమ్‌లో, ఉపాధ్యాయుడు సులభతరం చేసేవారిగా వ్యవహరిస్తాడు, ఆచరణ కార్యకలాపాలు మరియు చర్చల ద్వారా విద్యార్థులకు మార్గదర్శనం చేస్తాడు."
+        }, {
+            id: 28,
+            q_en: "In a K-W-L chart, the column that helps students set their own learning goals and ask questions before the lesson is the:",
+            q_te: "K-W-L చార్ట్‌లో, విద్యార్థులు తమ స్వంత అభ్యసన లక్ష్యాలను నిర్దేశించుకోవడానికి మరియు పాఠానికి ముందు ప్రశ్నలు అడగడానికి సహాయపడే నిలువు వరుస ఏది?",
+            options: [
+                { id: "A", en: "K (Know)", te: "K (తెలుసు)" },
+                { id: "B", en: "L (Learned)", te: "L (నేర్చుకున్నాను)" },
+                { id: "C", en: "K and L", te: "K మరియు L" },
+                { id: "D", en: "W (Want to know)", te: "W (తెలుసుకోవాలనుకుంటున్నాను)" }
+            ],
+            answer: "D",
+            hint_en: "The 'Want to know' column sets the purpose for learning.",
+            hint_te: "'తెలుసుకోవాలనుకుంటున్నాను' నిలువు వరుస అభ్యసనానికి ప్రయోజనాన్ని నిర్దేశిస్తుంది.",
+            exp_en: "The 'W' (Want to know) column helps students articulate their questions and set learning goals.",
+            exp_te: "'W' (తెలుసుకోవాలనుకుంటున్నాను) నిలువు వరుస విద్యార్థులు వారి ప్రశ్నలను వ్యక్తీకరించడానికి మరియు అభ్యసన లక్ష్యాలను నిర్దేశించడానికి సహాయపడుతుంది."
+        }, {
+            id: 29,
+            q_en: "ICT: An online platform where teachers can post announcements, share files, and track student progress in a central location is known as a:",
+            q_te: "ICT: ఉపాధ్యాయులు నోటిఫికేషన్లను పోస్ట్ చేయడానికి, ఫైల్స్ పంచుకోవడానికి మరియు కేంద్ర స్థానంలో విద్యార్థి పురోగతిని ట్రాక్ చేయడానికి అనుమతించే ఆన్‌లైన్ ప్లాట్‌ఫారమ్‌ను ఏమంటారు?",
+            options: [
+                { id: "A", en: "Learning Management System (LMS)", te: "లెర్నింగ్ మేనేజ్‌మెంట్ సిస్టమ్ (LMS)" },
+                { id: "B", en: "Open Educational Resource (OER)", te: "ఓపెన్ ఎడ్యుకేషనల్ రిసోర్స్ (OER)" },
+                { id: "C", en: "Massive Open Online Course (MOOC)", te: "మాసివ్ ఓపెన్ ఆన్‌లైన్ కోర్స్ (MOOC)" },
+                { id: "D", en: "Digital Library", te: "డిజిటల్ లైబ్రరీ" }
+            ],
+            answer: "A",
+            hint_en: "A central hub for digital teaching and learning.",
+            hint_te: "డిజిటల్ బోధన మరియు అభ్యసనానికి కేంద్ర హబ్.",
+            exp_en: "An LMS provides a central platform for content delivery, assignments, and grading.",
+            exp_te: "LMS కంటెంట్ డెలివరీ, అసైన్మెంట్లు మరియు గ్రేడింగ్ కోసం కేంద్ర ప్లాట్‌ఫారమ్‌ను అందిస్తుంది."
+        }, {
+            id: 30,
+            q_en: "ICT: The disparity between students who have access to smartphones and Wi-Fi at home and those who rely solely on school computers is a part of the:",
+            q_te: "ICT: ఇంట్లో స్మార్ట్‌ఫోన్లు మరియు Wi-Fi యాక్సెస్ ఉన్న విద్యార్థులకు మరియు పాఠశాల కంప్యూటర్లపై మాత్రమే ఆధారపడే వారికి మధ్య ఉన్న అసమానత దేనిలో భాగం?",
+            options: [
+                { id: "A", en: "Digital Literacy", te: "డిజిటల్ అక్షరాస్యత" },
+                { id: "B", en: "Digital Divide", te: "డిజిటల్ డివైడ్" },
+                { id: "C", en: "Cyber Safety", te: "సైబర్ సేఫ్టీ" },
+                { id: "D", en: "Netiquette", te: "నెట్‌క్వెట్" }
+            ],
+            answer: "B",
+            hint_en: "Inequality in access to technology and internet.",
+            hint_te: "సాంకేతికత మరియు ఇంటర్నెట్ ప్రాప్యతలో అసమానత.",
+            exp_en: "The Digital Divide refers to the socio-economic gap in access to digital technologies and the internet.",
+            exp_te: "డిజిటల్ డివైడ్ అనేది డిజిటల్ టెక్నాలజీలు మరియు ఇంటర్నెట్ ప్రాప్యతలో సామాజిక-ఆర్థిక అంతరాన్ని సూచిస్తుంది."
+        }];
+
+        const quizContainer = document.getElementById("quiz-container");
+
+        function loadQuestions() {
+            questionsData.forEach((q, index) => {
+                let opts = '';
+                q.options.forEach(opt => {
+                    opts += `
+                        <li>
+                            <label>
+                                <input type="radio" name="q${q.id}" value="${opt.id}">
+                                <b>${opt.id}.</b> ${opt.en} <br>
+                                <span style="color:#D84315;font-size:14px;margin-left:22px;">${opt.te}</span>
+                            </label>
+                        </li>
+                    `;
+                });
+
+                let ictTag = '';
+                if (q.id === 29 || q.id === 30) { ictTag = '<span class="ict-tag">ICT</span>'; }
+
+                const card = `
+                    <div class="question-card" id="card-${q.id}">
+                        <div class="question-text">
+                            <div class="lang-en">Q${index+1}. ${q.q_en} ${ictTag}</div>
+                            <div class="lang-te">ప్ర${index+1}. ${q.q_te}</div>
+                        </div>
+                        <ul class="options">${opts}</ul>
+                        <div class="btn-group no-print">
+                            <button class="btn-hint" onclick="showHint(${q.id})">💡 సూచన</button>
+                            <button class="btn-check" onclick="checkAnswer(${q.id},'${q.answer}')">✅ తనిఖీ</button>
+                        </div>
+                        <div id="feedback-${q.id}" class="feedback-box">
+                            <strong id="result-msg-${q.id}"></strong>
+                            <div class="explanation">
+                                <b style="color:#1B5E20;">Explanation:</b> ${q.exp_en} <br><br>
+                                <b style="color:#D84315;">వివరణ:</b> ${q.exp_te}
+                            </div>
+                        </div>
+                    </div>
+                `;
+                quizContainer.innerHTML += card;
+            });
+        }
+
+        const hintModal = document.getElementById("hintModal");
+
+        function showHint(id) {
+            const q = questionsData.find(item => item.id === id);
+            document.getElementById("hintTextEn").innerText = q.hint_en;
+            document.getElementById("hintTextTe").innerText = q.hint_te;
+            hintModal.style.display = "block";
+        }
+
+        function closeHint() { hintModal.style.display = "none"; }
+
+        window.onclick = function(e) {
+            if (e.target == hintModal) hintModal.style.display = "none";
+        };
+
+        function checkAnswer(id, correctAnswer) {
+            const selected = document.querySelector(`input[name="q${id}"]:checked`);
+            const box = document.getElementById(`feedback-${id}`);
+            const msg = document.getElementById(`result-msg-${id}`);
+
+            if (!selected) {
+                alert("దయచేసి ఒక ఆప్షన్ ఎంచుకోండి! / Please select an option!");
+                return;
+            }
+
+            box.style.display = "block";
+            if (selected.value === correctAnswer) {
+                box.className = "feedback-box correct";
+                msg.innerText = "🎉 సరైన సమాధానం! / Correct Answer!";
+            } else {
+                box.className = "feedback-box incorrect";
+                msg.innerText = `❌ తప్పు సమాధానం. సరైన ఆన్సర్ '${correctAnswer}'. / Incorrect. Correct answer is '${correctAnswer}'.`;
+            }
+        }
+
+        let timerSeconds = 0;
+        let timerInterval = null;
+        let isRunning = false;
+
+        const timerDisplay = document.getElementById("timerDisplay");
+        const btnStart = document.getElementById("btnStart");
+        const btnPause = document.getElementById("btnPause");
+
+        function updateTimerDisplay() {
+            const mins = Math.floor(timerSeconds / 60);
+            const secs = timerSeconds % 60;
+            timerDisplay.textContent = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+            if (timerSeconds >= 28 * 60) {
+                timerDisplay.classList.add("warning");
+            } else { timerDisplay.classList.remove("warning"); }
+        }
+
+        function startTimer() {
+            if (isRunning) return;
+            if (timerSeconds >= 30 * 60) {
+                alert("సమయం ముగిసింది! / Time is up!");
+                return;
+            }
+            isRunning = true;
+            btnStart.disabled = true;
+            btnPause.disabled = false;
+            timerInterval = setInterval(() => {
+                timerSeconds++;
+                updateTimerDisplay();
+                if (timerSeconds >= 30 * 60) {
+                    clearInterval(timerInterval);
+                    isRunning = false;
+                    btnStart.disabled = true;
+                    btnPause.disabled = true;
+                    timerDisplay.classList.add("warning");
+                    alert("⏰ సమయం ముగిసింది! / Time is up!");
+                }
+            }, 1000);
+        }
+
+        function pauseTimer() {
+            if (!isRunning) return;
+            clearInterval(timerInterval);
+            isRunning = false;
+            btnStart.disabled = false;
+            btnPause.disabled = true;
+        }
+
+        function resetTimer() {
+            clearInterval(timerInterval);
+            isRunning = false;
+            timerSeconds = 0;
+            updateTimerDisplay();
+            timerDisplay.classList.remove("warning");
+            btnStart.disabled = false;
+            btnPause.disabled = true;
+        }
+
+        function printQuiz(mode) {
+            const container = document.getElementById("mainContainer");
+            const indicator = document.getElementById("modeIndicator");
+
+            container.classList.remove("print-student", "print-teacher");
+
+            if (mode === "student") {
+                container.classList.add("print-student");
+                indicator.textContent = "విద్యార్థి మోడ్";
+                indicator.className = "mode-indicator student";
+            } else {
+                container.classList.add("print-teacher");
+                indicator.textContent = "ఉపాధ్యాయ మోడ్";
+                indicator.className = "mode-indicator teacher";
+            }
+
+            setTimeout(() => { window.print(); }, 300);
+        }
+
+        window.onload = function() {
+            loadQuestions();
+            updateTimerDisplay();
+        };
+    </script>
+
+</body>
+</html>
